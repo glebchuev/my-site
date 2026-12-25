@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Контакты | Живая Летопись</title>
+    <link rel="icon" type="image/png" href="assets/logo.png">
+    <link rel="stylesheet" href="style12.css">
+    <style>
+        /* Стили для страницы контактов */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-top: 3rem;
+            align-items: stretch;
+        }
+
+        /* Форма */
+        .contact-form {
+            background-color: var(--color-white);
+            padding: 2.5rem;
+            border-radius: 16px;
+            box-shadow: var(--shadow-md);
+            border: 1px solid rgba(26, 42, 64, 0.05);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+        }
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--color-primary);
+            font-size: 0.95rem;
+        }
+        .form-control {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 1px solid rgba(26, 42, 64, 0.2);
+            border-radius: 8px;
+            font-family: var(--font-body);
+            font-size: 1rem;
+            background-color: var(--color-bg);
+            transition: border-color 0.3s ease;
+        }
+        .form-control:focus {
+            outline: none;
+            border-color: var(--color-accent);
+            background-color: var(--color-white);
+        }
+        textarea.form-control {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        /* Блок опроса */
+        .survey-card {
+            background-color: var(--color-white);
+            padding: 2.5rem;
+            border-radius: 16px;
+            box-shadow: var(--shadow-md);
+            border: 1px solid rgba(26, 42, 64, 0.08);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+        }
+        .survey-option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 0.9rem;
+            cursor: pointer;
+            padding: 10px 12px;
+            border-radius: 8px;
+            transition: background-color 0.2s ease;
+        }
+        .survey-option:hover {
+            background-color: rgba(26, 42, 64, 0.03);
+        }
+        .survey-option input[type="radio"] {
+            accent-color: var(--color-accent);
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        /* Быстрые контакты в ряд */
+        .quick-contacts-section {
+            margin-top: 3rem;
+        }
+        .quick-contacts {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+        .contact-link {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 1.5rem;
+            background-color: var(--color-white);
+            border-radius: 12px;
+            border: 1px solid rgba(26, 42, 64, 0.1);
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+        .contact-link:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--color-accent);
+        }
+        .contact-icon-wrap {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background-color: var(--color-bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        /* FAQ */
+        .faq-section {
+            margin-top: 5rem;
+            background-color: var(--color-white);
+            padding: 4rem 0;
+        }
+        .faq-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        .faq-item {
+            background-color: var(--color-bg);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border-left: 4px solid var(--color-accent);
+        }
+        .faq-item h4 {
+            font-size: 1.2rem;
+            margin-bottom: 0.8rem;
+            color: var(--color-primary);
+        }
+        .faq-item p {
+            font-size: 0.95rem;
+            color: var(--color-text-light);
+            margin: 0;
+        }
+
+        /* === СТИЛИ ДЛЯ СОСТОЯНИЯ "ОТПРАВЛЕНО" === */
+        .success-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(255, 255, 255, 0.96);
+            border-radius: 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 2rem;
+            opacity: 0;
+            visibility: hidden;
+            transform: scale(0.96);
+            transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s;
+            z-index: 5;
+        }
+        .success-overlay.visible {
+            opacity: 1;
+            visibility: visible;
+            transform: scale(1);
+        }
+        .success-icon {
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            background-color: var(--color-accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            animation: popIn 0.4s ease-out;
+        }
+        .success-icon svg {
+            width: 38px;
+            height: 38px;
+        }
+        .success-overlay h3 {
+            font-size: 1.6rem;
+            color: var(--color-primary);
+            margin-bottom: 0.6rem;
+        }
+        .success-overlay p {
+            color: var(--color-text-light);
+            font-size: 1rem;
+            max-width: 340px;
+            margin: 0 auto 1.5rem;
+        }
+        @keyframes popIn {
+            0%   { transform: scale(0.4); opacity: 0; }
+            70%  { transform: scale(1.1); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .btn:disabled {
+            opacity: 0.7;
+            cursor: wait;
+        }
+
+        @media (max-width: 900px) {
+            .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+            .quick-contacts { grid-template-columns: 1fr; }
+            .faq-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ШАПКА -->
+    <header class="header">
+        <div class="container header-inner">
+            <a href="main.html" class="logo" style="display: flex; align-items: center; gap: 10px; margin-left: -25px;">
+                <img src="assets/logo.png" alt="Логотип" style="height: 90px; width: auto; display: block;">
+                <div style="display: flex; flex-direction: column; line-height: 1.1;">
+                    <span style="font-size: 1.4rem; font-weight: bold;">Живая Летопись</span>
+                    <span style="font-family: var(--font-body); font-size: 0.8rem; color: var(--color-text-light); letter-spacing: 1px; text-transform: uppercase;">Living Chronicle</span>
+                </div>
+            </a>
+            
+            <nav class="nav-links">
+                <a href="main.html">Главная</a>
+                <a href="about.html">О продукте</a>
+                <a href="features.html">Возможности</a>
+                <a href="pricing.html">Тарифы</a>
+                <a href="team.html">Команда</a>
+                <a href="contacts.html" style="color: var(--color-accent); font-weight: 700;">Контакты</a>
+            </nav>
+            <a href="pricing.html" class="btn btn-outline">Попробовать</a>
+        </div>
+    </header>
+
+    <!-- ЗАГОЛОВОК -->
+    <section class="container" style="text-align: center; padding: 5rem 0 2rem;">
+        <div class="tag">Обратная связь</div>
+        <h1 style="font-size: 3.5rem; margin-bottom: 1rem;">Мы всегда на связи</h1>
+        <p style="font-size: 1.2rem; color: var(--color-text-light); max-width: 700px; margin: 0 auto;">
+            Остались вопросы о продукте, тарифах или этике ИИ? Напишите нам, и мы обязательно ответим.
+        </p>
+    </section>
+
+    <!-- ФОРМА И ОПРОС (2 РАВНЫЕ КОЛОНКИ) -->
+    <section class="container">
+        <div class="contact-grid">
+            
+            <!-- ЛЕВАЯ КОЛОНКА: ФОРМА -->
+            <div class="contact-form" id="contactFormCard">
+                <div>
+                    <h3 style="font-size: 1.8rem; margin-bottom: 1.5rem;">Задайте вопрос</h3>
+                    <form id="contactForm" action="#" method="POST" novalidate>
+                        <div class="form-group">
+                            <label for="name">Ваше имя</label>
+                            <input type="text" id="name" name="name" class="form-control" placeholder="Как к вам обращаться?">
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email или телефон</label>
+                            <input type="text" id="email" name="email" class="form-control" placeholder="Для обратной связи">
+                        </div>
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label for="message">Ваш вопрос</label>
+                            <textarea id="message" name="message" class="form-control" placeholder="Расскажите, что вас интересует..."></textarea>
+                        </div>
+                    </form>
+                </div>
+                <button type="submit" form="contactForm" id="submitContactBtn" class="btn btn-primary" style="width: 100%; margin-top: 1.5rem;">Отправить сообщение</button>
+
+                <!-- Оверлей "Успех" -->
+                <div class="success-overlay" id="contactSuccess">
+                    <div class="success-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                    </div>
+                    <h3>Сообщение отправлено!</h3>
+                    <p>Спасибо, что написали. Мы свяжемся с вами в ближайшее время.</p>
+                    <button type="button" class="btn btn-outline" id="resetContactBtn">Написать ещё раз</button>
+                </div>
+            </div>
+
+            <!-- ПРАВАЯ КОЛОНКА: ОПРОС -->
+            <div class="survey-card" id="surveyCard">
+                <div>
+                    <div class="tag" style="margin-bottom: 1rem;">Мини-опрос</div>
+                    <h3 style="font-size: 1.8rem; margin-bottom: 0.8rem;">Помогите нам стать лучше</h3>
+                    <p style="color: var(--color-text-light); font-size: 0.95rem; margin-bottom: 1.8rem;">Что для вас важнее всего в сохранении истории семьи?</p>
+                    
+                    <div class="survey-option">
+                        <input type="radio" id="q1" name="survey" value="photos" checked>
+                        <label for="q1" style="font-size: 0.95rem; cursor: pointer;">Собрать все фотографии в одном месте</label>
+                    </div>
+                    <div class="survey-option">
+                        <input type="radio" id="q2" name="survey" value="audio">
+                        <label for="q2" style="font-size: 0.95rem; cursor: pointer;">Записать голосовые воспоминания родных</label>
+                    </div>
+                    <div class="survey-option">
+                        <input type="radio" id="q3" name="survey" value="tree">
+                        <label for="q3" style="font-size: 0.95rem; cursor: pointer;">Создать красивое генеалогическое дерево</label>
+                    </div>
+                    <div class="survey-option">
+                        <input type="radio" id="q4" name="survey" value="book">
+                        <label for="q4" style="font-size: 0.95rem; cursor: pointer;">Напечатать роскошную книгу памяти</label>
+                    </div>
+                </div>
+
+                <button type="button" id="submitSurveyBtn" class="btn btn-accent" style="width: 100%; margin-top: 1.5rem;">Отправить ответ</button>
+
+                <!-- Оверлей "Успех" для опроса -->
+                <div class="success-overlay" id="surveySuccess">
+                    <div class="success-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                    </div>
+                    <h3>Спасибо за ответ!</h3>
+                    <p>Ваше мнение очень важно для нас — мы обязательно учтём его в развитии продукта.</p>
+                    <button type="button" class="btn btn-outline" id="resetSurveyBtn">Пройти ещё раз</button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- БЫСТРЫЕ КОНТАКТЫ (3 КАРТОЧКИ В РЯД) -->
+    <section class="container quick-contacts-section">
+        <h2 style="font-size: 2rem; margin-bottom: 1.5rem;">Другие способы связи</h2>
+        <div class="quick-contacts">
+            
+            <!-- Telegram -->
+            <a href="https://t.me/living_chronicle" target="_blank" class="contact-link">
+                <div class="contact-icon-wrap">
+                    <svg width="24" height="24" fill="var(--color-primary)" viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+                </div>
+                <div>
+                    <div style="font-weight: 600; color: var(--color-primary); font-size: 1.05rem;">Telegram</div>
+                    <div style="font-size: 0.9rem; color: var(--color-text-light);">@living_chronicle</div>
+                </div>
+            </a>
+
+            <!-- ВКонтакте -->
+            <a href="https://vk.com/living_chronicle" target="_blank" class="contact-link">
+                <div class="contact-icon-wrap">
+                    <svg width="24" height="24" fill="var(--color-primary)" viewBox="0 0 24 24"><path d="M15.684 0H8.316C1.592 0 0 1.592 0 8.316v7.368C0 22.408 1.592 24 8.316 24h7.368C22.408 24 24 22.408 24 15.684V8.316C24 1.592 22.408 0 15.684 0zm3.692 17.123h-1.744c-.66 0-.864-.525-2.05-1.71-1.033-1.033-1.49-1.16-1.744-1.16-.356 0-.458.102-.458.593v1.575c0 .424-.135.678-1.253.678-1.846 0-3.896-1.118-5.335-3.202C4.624 10.857 4.03 8.57 4.03 8.096c0-.254.102-.491.593-.491h1.744c.44 0 .61.203.78.677.864 2.49 2.303 4.675 2.896 4.675.22 0 .322-.102.322-.66V9.721c-.068-1.186-.695-1.287-.695-1.71 0-.204.17-.407.44-.407h2.744c.373 0 .508.203.508.643v3.473c0 .372.17.508.271.508.22 0 .407-.136.813-.542 1.253-1.406 2.15-3.574 2.15-3.574.119-.254.322-.491.762-.491h1.744c.525 0 .644.271.525.643-.22 1.017-2.354 4.031-2.354 4.031-.186.305-.254.44 0 .78.186.254.796.779 1.203 1.253.745.847 1.32 1.558 1.473 2.05.17.491-.085.745-.576.745z"/></svg>
+                </div>
+                <div>
+                    <div style="font-weight: 600; color: var(--color-primary); font-size: 1.05rem;">ВКонтакте</div>
+                    <div style="font-size: 0.9rem; color: var(--color-text-light);">vk.com/living_chronicle</div>
+                </div>
+            </a>
+
+            <!-- Email -->
+            <a href="mailto:hello@living-chronicle.ru" class="contact-link">
+                <div class="contact-icon-wrap">
+                    <svg width="24" height="24" fill="none" stroke="var(--color-primary)" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                </div>
+                <div>
+                    <div style="font-weight: 600; color: var(--color-primary); font-size: 1.05rem;">Email</div>
+                    <div style="font-size: 0.9rem; color: var(--color-text-light);">hello@living-chronicle.ru</div>
+                </div>
+            </a>
+
+        </div>
+    </section>
+
+    <!-- FAQ (ЧАСТО ЗАДАВАЕМЫЕ ВОПРОСЫ) -->
+    <section class="faq-section">
+        <div class="container">
+            <h2 style="text-align: center; font-size: 2.5rem; margin-bottom: 1rem;">Частые вопросы</h2>
+            <p style="text-align: center; color: var(--color-text-light); margin-bottom: 2rem;">Ответы на вопросы, которые нас чаще всего спрашивают.</p>
+            
+            <div class="faq-grid">
+                <div class="faq-item">
+                    <h4>Безопасно ли загружать свои фото?</h4>
+                    <p>Да, абсолютно. Мы соблюдаем 152-ФЗ. Ваши фотографии видите только вы и те люди, которых вы сами пригласите в группы. Никаких публичных лент или доступа третьих лиц.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>Как именно работает «оживление» фото?</h4>
+                    <p>Мы используем нейросети, чтобы создать короткую анимацию. Но главное — мы делаем это только с вашего согласия.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>Что если я захочу удалить данные?</h4>
+                    <p>Вы можете в любой момент удалить любые фотографии, истории или карточки людей. Это ваши данные, и вы имеете полное право на удаление или отзыв согласия на обработку.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>Можно ли сохранить дерево навсегда?</h4>
+                    <p>Да. Вы можете выгрузить полный архив в любой момент или заказать печатную книгу, которая останется с вами навсегда и не зависит от интернета.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ПОДВАЛ -->
+    <footer style="background-color: var(--color-primary); color: rgba(255,255,255,0.7); padding: var(--spacing-lg) 0;">
+        <div class="container" style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 2rem;">
+            <div>
+                <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 1rem; margin-left: -20px;">
+                    <img src="assets/logo.png" alt="Логотип" style="height: 70px; width: auto; display: block;">
+                    <div style="display: flex; flex-direction: column; line-height: 1.1;">
+                        <h4 style="color: var(--color-white); margin: 0; font-size: 1.2rem;">Живая Летопись</h4>
+                        <span style="font-size: 0.75rem; color: rgba(255,255,255,0.5); letter-spacing: 1px; text-transform: uppercase;">Living Chronicle</span>
+                    </div>
+                </div>
+                <p style="font-size: 0.9rem; max-width: 300px;">Сохраняем людей, события и смыслы, а не просто файлы.</p>
+            </div>
+            <div>
+                <h4 style="color: var(--color-white); margin-bottom: 1rem;">Разделы</h4>
+                <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.9rem;">
+                    <li><a href="main.html">Главная</a></li>
+                    <li><a href="about.html">О продукте</a></li>
+                    <li><a href="features.html">Возможности</a></li>
+                    <li><a href="pricing.html">Тарифы</a></li>
+                    <li><a href="team.html">Команда</a></li>
+                    <li><a href="contacts.html">Контакты</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 style="color: var(--color-white); margin-bottom: 1rem;">Правовая информация</h4>
+                <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.9rem;">
+                    <li><a href="contacts.html">Политика конфиденциальности</a></li>
+                    <li><a href="contacts.html">Пользовательское соглашение</a></li>
+                    <li><a href="contacts.html">Согласие на обработку данных</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="container" style="text-align: center; margin-top: 2rem; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,0.1); font-size: 0.8rem; color: rgba(255,255,255,0.4);">
+            © 2026 Живая Летопись / Living Chronicle. Все права защищены.
+        </div>
+    </footer>
+
+    <script>
+        // === ОБРАБОТКА ФОРМЫ ОБРАТНОЙ СВЯЗИ ===
+        (function() {
+            const form = document.getElementById('contactForm');
+            const submitBtn = document.getElementById('submitContactBtn');
+            const successOverlay = document.getElementById('contactSuccess');
+            const resetBtn = document.getElementById('resetContactBtn');
+
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+
+                // Простейшая проверка (необязательно, можно убрать)
+                const name = form.querySelector('#name').value.trim();
+                const contact = form.querySelector('#email').value.trim();
+                const message = form.querySelector('#message').value.trim();
+
+                if (!name || !contact || !message) {
+                    // Подсветим незаполненные поля
+                    form.querySelectorAll('.form-control').forEach(el => {
+                        if (!el.value.trim()) {
+                            el.style.borderColor = '#e53935';
+                        } else {
+                            el.style.borderColor = '';
+                        }
+                    });
+                    return;
+                }
+
+                // Имитация отправки: блокируем кнопку на 0.8 секунды
+                submitBtn.disabled = true;
+                const originalText = submitBtn.textContent;
+                submitBtn.textContent = 'Отправляем...';
+
+                setTimeout(() => {
+                    // Показываем оверлей об успехе
+                    successOverlay.classList.add('visible');
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = originalText;
+                }, 800);
+            });
+
+            // Сброс формы и скрытие оверлея
+            resetBtn.addEventListener('click', function() {
+                form.reset();
+                form.querySelectorAll('.form-control').forEach(el => {
+                    el.style.borderColor = '';
+                });
+                successOverlay.classList.remove('visible');
+            });
+        })();
+
+        // === ОБРАБОТКА МИНИ-ОПРОСА ===
+        (function() {
+            const submitBtn = document.getElementById('submitSurveyBtn');
+            const successOverlay = document.getElementById('surveySuccess');
+            const resetBtn = document.getElementById('resetSurveyBtn');
+
+            submitBtn.addEventListener('click', function() {
+                submitBtn.disabled = true;
+                const originalText = submitBtn.textContent;
+                submitBtn.textContent = 'Отправляем...';
+
+                setTimeout(() => {
+                    successOverlay.classList.add('visible');
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = originalText;
+                }, 600);
+            });
+
+            resetBtn.addEventListener('click', function() {
+                successOverlay.classList.remove('visible');
+            });
+        })();
+    </script>
+
+</body>
+</html>

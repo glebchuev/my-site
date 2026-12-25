@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тарифы | Живая Летопись</title>
+    <link rel="icon" type="image/png" href="assets/logo.png">
+    <link rel="stylesheet" href="style12.css">
+    <style>
+        /* Стили для страницы тарифов */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            align-items: stretch;
+            margin-top: 3rem;
+        }
+
+        .pricing-card {
+            background: var(--color-white);
+            border-radius: 16px;
+            padding: 2.5rem 2rem;
+            border: 1px solid rgba(26, 42, 64, 0.1);
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            transition: transform 0.3s ease;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* Выделенная карточка (Семейная Pro) */
+        .pricing-card.popular {
+            border: 2px solid var(--color-accent);
+            box-shadow: 0 15px 35px rgba(179, 92, 55, 0.15);
+            transform: scale(1.02);
+        }
+        .pricing-card.popular:hover {
+            transform: scale(1.02) translateY(-5px);
+        }
+
+        .popular-badge {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--color-accent);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .price {
+            font-family: var(--font-heading);
+            font-size: 2.5rem;
+            color: var(--color-primary);
+            margin: 1rem 0;
+        }
+        .price span {
+            font-family: var(--font-body);
+            font-size: 1rem;
+            color: var(--color-text-light);
+        }
+
+        .pricing-features {
+            list-style: none;
+            padding: 0;
+            margin: 1.5rem 0;
+            flex-grow: 1;
+        }
+        .pricing-features li {
+            font-size: 0.95rem;
+            color: var(--color-text);
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+        .pricing-features li svg {
+            flex-shrink: 0;
+            color: var(--color-success);
+            margin-top: 3px;
+        }
+        
+        /* Стили для блока кредитов */
+        .credits-box {
+            background-color: var(--color-primary);
+            color: white;
+            border-radius: 16px;
+            padding: 3rem;
+            margin-top: 4rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+        .credits-box h3 { color: white; margin-bottom: 1rem; }
+        .credits-box p { color: rgba(255,255,255,0.8); font-size: 1rem; margin-bottom: 1.5rem; }
+        
+        .credit-pack {
+            display: flex;
+            justify-content: space-between;
+            background: rgba(255,255,255,0.1);
+            padding: 12px 20px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+        }
+
+        /* Стили для блока книги */
+        .book-banner {
+            background-color: #FCF6F2;
+            border: 1px solid rgba(179, 92, 55, 0.2);
+            border-radius: 16px;
+            padding: 3rem;
+            text-align: center;
+            margin-top: 4rem;
+        }
+
+        @media (max-width: 900px) {
+            .pricing-card.popular { transform: scale(1); }
+            .pricing-card.popular:hover { transform: translateY(-5px); }
+            .credits-box { grid-template-columns: 1fr; gap: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ШАПКА -->
+    <header class="header">
+        <div class="container header-inner">
+            <a href="main.html" class="logo" style="display: flex; align-items: center; gap: 10px; margin-left: -25px;">
+                <img src="assets/logo.png" alt="Логотип" style="height: 90px; width: auto; display: block;">
+                <div style="display: flex; flex-direction: column; line-height: 1.1;">
+                    <span style="font-size: 1.4rem; font-weight: bold;">Живая Летопись</span>
+                    <span style="font-family: var(--font-body); font-size: 0.8rem; color: var(--color-text-light); letter-spacing: 1px; text-transform: uppercase;">Living Chronicle</span>
+                </div>
+            </a>
+            
+            <nav class="nav-links">
+                <a href="main.html">Главная</a>
+                <a href="about.html">О продукте</a>
+                <a href="features.html">Возможности</a>
+                <a href="pricing.html" style="color: var(--color-accent); font-weight: 700;">Тарифы</a>
+                <a href="team.html">Команда</a>
+                <a href="contacts.html">Контакты</a>
+            </nav>
+            <a href="pricing.html" class="btn btn-outline">Попробовать</a>
+        </div>
+    </header>
+
+    <!-- ЗАГОЛОВОК СТРАНИЦЫ -->
+    <section class="container" style="text-align: center; padding: 5rem 0 2rem;">
+        <div class="tag">Прозрачные условия</div>
+        <h1 style="font-size: 3.5rem; margin-bottom: 1rem;">Выберите свой формат</h1>
+        <p style="font-size: 1.2rem; color: var(--color-text-light); max-width: 700px; margin: 0 auto;">
+            Начните собирать историю бесплатно. Если захотите открыть все возможности ИИ и увеличить пространство — выберите подходящий тариф.
+        </p>
+    </section>
+
+    <!-- КАРТОЧКИ ТАРИФОВ -->
+    <section class="container" style="padding-bottom: 5rem;">
+        <div class="pricing-grid">
+            
+                        <!-- БЕСПЛАТНЫЙ (ПРОБНЫЙ) -->
+            <div class="pricing-card" style="position: relative;">
+                <!-- Бейдж пробного периода -->
+                <div style="position: absolute; top: 20px; right: 20px; background-color: var(--color-success-bg); color: var(--color-success); padding: 4px 10px; border-radius: 12px; font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;">14 дней</div>
+                
+                <h3 style="font-size: 1.5rem; margin-bottom: 0.5rem;">Бесплатный</h3>
+                <p style="color: var(--color-text-light); font-size: 0.9rem;">Пробная версия для знакомства</p>
+                <div class="price">0 <span>₽</span></div>
+                
+                <ul class="pricing-features">
+                    <li><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg> <strong>Полный доступ на 14 дней</strong></li>
+                    <li><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg> До 100 фото (500 МБ)</li>
+                    <li><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg> Личный таймлайн и альбомы (до 3)</li>
+                    <li><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg> Личное дерево (до 10 узлов)</li>
+                    <li><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg> 1 демо-оживление (с водяным знаком)</li>
+                </ul>
+                <a href="#" class="btn btn-outline" style="width: 100%;">Попробовать 14 дней</a>
+            </div>
+
+            <!-- ЛИЧНАЯ ЛЕТОПИСЬ -->
+            <div class="pricing-card">
+                <h3 style="font-size: 1.5rem; margin-bottom: 0.5rem;">Личная летопись</h3>
+                <p style="color: var(--color-text-light); font-size: 0.9rem;">Для создания своей истории</p>
+                <div class="price">490 <span>₽ / мес</span></div>
+                
+                <ul class="pricing-features">
+                    <li><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg> До 3 000 МБ хранилища</li>
+                    <li><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg> ИИ-биограф и реставрация фото</li>
+                    <li><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg> <strong>5 кредитов</strong> на оживление в месяц</li>
+                    <li><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg> Личное дерево до 50 узлов</li>
+                    <li><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg> Скидка 10% на цифровую книгу</li>
+                </ul>
+                <a href="#" class="btn btn-primary" style="width: 100%;">Выбрать тариф</a>
+            </div>
+
+            <!-- СЕМЕЙНАЯ PRO -->
+            <div class="pricing-card popular">
+                <div class="popular-badge">Популярный выбор</div>
+                <h3 style="font-size: 1.5rem; margin-bottom: 0.5rem;">Семейная Pro</h3>
+                <p style="color: var(--color-text-light); font-size: 0.9rem;">Для всей семьи и близких</p>
+                <div class="price">990 <span>₽ / мес</span></div>
+                
+                <ul class="pricing-features">
+                    <li><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg> До 20 000 МБ хранилища</li>
+                    <li><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg> <strong>20 кредитов</strong> в месяц</li>
+                    <li><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg> Безлимит групп (до 20 участников)</li>
+                    <li><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg> Личное и совместное Общее дерево до 200 узлов</li>
+                    <li><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg> Скидка 15% на книгу и 10% на печать</li>
+                </ul>
+                <a href="#" class="btn btn-accent" style="width: 100%;">Выбрать тариф</a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- БЛОК КРЕДИТОВ -->
+    <section class="container">
+        <div class="credits-box">
+            <div>
+                <h3 style="font-size: 2rem; margin-bottom: 1rem;">Как работают кредиты?</h3>
+                <p>Кредит — это единица оплаты ИИ-действий. <strong>1 кредит = 1 оживление фото</strong> (или 2 кредита за короткое видео). Кредиты из подписки сгорают в конце месяца, но вы всегда можете докупить пакет.</p>
+                <p style="font-size: 0.9rem; color: rgba(255,255,255,0.6);">Купленные пакеты действуют 12 месяцев. При ошибке обработки кредит возвращается.</p>
+            </div>
+            <div>
+                <div class="credit-pack">
+                    <span>10 кредитов</span>
+                    <strong>990 ₽</strong>
+                </div>
+                <div class="credit-pack">
+                    <span>25 кредитов</span>
+                    <strong>2 200 ₽</strong>
+                </div>
+                <div class="credit-pack">
+                    <span>50 кредитов</span>
+                    <strong>3 900 ₽</strong>
+                </div>
+                <div class="credit-pack" style="margin-bottom: 0;">
+                    <span>100 кредитов</span>
+                    <strong>6 900 ₽</strong>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- БЛОК КНИГИ -->
+    <section class="container">
+        <div class="book-banner">
+            <h3 style="font-size: 2rem; color: var(--color-primary); margin-bottom: 1rem;">Разовые услуги: Книга</h3>
+            <p style="color: var(--color-text-light); max-width: 700px; margin: 0 auto 2rem;">
+                Создайте цифровую летопись или закажите роскошную печатную версию. Цена зависит от количества страниц (от 50 до 150 стр.).
+            </p>
+            <div style="display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap;">
+                <div style="background: white; padding: 1.5rem; border-radius: 8px; border: 1px solid rgba(26,42,64,0.1); min-width: 200px;">
+                    <div style="font-weight: 600; color: var(--color-primary);">Цифровая «Обычная»</div>
+                    <div style="font-size: 1.5rem; color: var(--color-accent); margin-top: 0.5rem;">от 12 000 ₽</div>
+                </div>
+                <div style="background: white; padding: 1.5rem; border-radius: 8px; border: 1px solid rgba(26,42,64,0.1); min-width: 200px;">
+                    <div style="font-weight: 600; color: var(--color-primary);">Цифровая «Живая»</div>
+                    <div style="font-size: 1.5rem; color: var(--color-accent); margin-top: 0.5rem;">от 15 000 ₽</div>
+                </div>
+                <div style="background: white; padding: 1.5rem; border-radius: 8px; border: 1px solid rgba(26,42,64,0.1); min-width: 200px;">
+                    <div style="font-weight: 600; color: var(--color-primary);">Печать книги</div>
+                    <div style="font-size: 1.5rem; color: var(--color-accent); margin-top: 0.5rem;">от 4 200 ₽</div>
+                </div>
+            </div>
+            <div style="margin-top: 2rem;">
+                <a href="features.html" class="btn btn-outline">Подробнее о книге</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ПОДВАЛ -->
+    <footer style="background-color: var(--color-primary); color: rgba(255,255,255,0.7); padding: var(--spacing-lg) 0; margin-top: var(--spacing-xl);">
+        <div class="container" style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 2rem;">
+            <div>
+                <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 1rem; margin-left: -20px;">
+                    <img src="assets/logo.png" alt="Логотип" style="height: 70px; width: auto; display: block;">
+                    <div style="display: flex; flex-direction: column; line-height: 1.1;">
+                        <h4 style="color: var(--color-white); margin: 0; font-size: 1.2rem;">Живая Летопись</h4>
+                        <span style="font-size: 0.75rem; color: rgba(255,255,255,0.5); letter-spacing: 1px; text-transform: uppercase;">Living Chronicle</span>
+                    </div>
+                </div>
+                <p style="font-size: 0.9rem; max-width: 300px;">Сохраняем людей, события и смыслы, а не просто файлы.</p>
+            </div>
+            <div>
+                <h4 style="color: var(--color-white); margin-bottom: 1rem;">Разделы</h4>
+                <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.9rem;">
+                    <li><a href="main.html">Главная</a></li>
+                    <li><a href="about.html">О продукте</a></li>
+                    <li><a href="features.html">Возможности</a></li>
+                    <li><a href="pricing.html">Тарифы</a></li>
+                    <li><a href="team.html">Команда</a></li>
+                    <li><a href="contacts.html">Контакты</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 style="color: var(--color-white); margin-bottom: 1rem;">Правовая информация</h4>
+                <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.9rem;">
+                    <li><a href="contacts.html">Политика конфиденциальности</a></li>
+                    <li><a href="contacts.html">Пользовательское соглашение</a></li>
+                    <li><a href="contacts.html">Согласие на обработку данных</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="container" style="text-align: center; margin-top: 2rem; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,0.1); font-size: 0.8rem; color: rgba(255,255,255,0.4);">
+            © 2026 Живая Летопись / Living Chronicle. Все права защищены.
+        </div>
+    </footer>
+
+</body>
+</html>
