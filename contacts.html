@@ -314,19 +314,19 @@
                     <p style="color: var(--color-text-light); font-size: 0.95rem; margin-bottom: 1.8rem;">Что для вас важнее всего в сохранении истории семьи?</p>
                     
                     <div class="survey-option">
-                        <input type="radio" id="q1" name="survey" value="photos" checked>
+                        <input type="radio" id="q1" name="survey" value="photos" data-answer="Собрать все фотографии в одном месте" checked>
                         <label for="q1" style="font-size: 0.95rem; cursor: pointer;">Собрать все фотографии в одном месте</label>
                     </div>
                     <div class="survey-option">
-                        <input type="radio" id="q2" name="survey" value="audio">
+                        <input type="radio" id="q2" name="survey" value="audio" data-answer="Записать голосовые воспоминания родных">
                         <label for="q2" style="font-size: 0.95rem; cursor: pointer;">Записать голосовые воспоминания родных</label>
                     </div>
                     <div class="survey-option">
-                        <input type="radio" id="q3" name="survey" value="tree">
+                        <input type="radio" id="q3" name="survey" value="tree" data-answer="Создать красивое генеалогическое дерево">
                         <label for="q3" style="font-size: 0.95rem; cursor: pointer;">Создать красивое генеалогическое дерево</label>
                     </div>
                     <div class="survey-option">
-                        <input type="radio" id="q4" name="survey" value="book">
+                        <input type="radio" id="q4" name="survey" value="book" data-answer="Напечатать роскошную книгу памяти">
                         <label for="q4" style="font-size: 0.95rem; cursor: pointer;">Напечатать роскошную книгу памяти</label>
                     </div>
                 </div>
@@ -513,9 +513,11 @@
             const resetBtn = document.getElementById('resetSurveyBtn');
 
             submitBtn.addEventListener('click', function() {
-                // Получаем выбранный вариант ответа (photos / audio / tree / book)
                 const selectedOption = document.querySelector('input[name="survey"]:checked');
+
+                // Берём технический код и русский текст из data-атрибутов
                 const surveyValue = selectedOption ? selectedOption.value : 'not_selected';
+                const surveyLabel = selectedOption ? selectedOption.dataset.answer : 'не выбран';
 
                 submitBtn.disabled = true;
                 const originalText = submitBtn.textContent;
@@ -523,13 +525,14 @@
 
                 setTimeout(() => {
                     // Отправляем цель в Яндекс.Метрику.
-                    // Идентификатор счётчика — 115745795 (уже есть в <head>).
-                    // Идентификатор цели — survey_submit (должен быть создан в интерфейсе Метрики).
-                    // Параметр survey_answer — выбранный вариант ответа.
+                    // Идентификатор счётчика — 115745795.
+                    // Идентификатор цели — survey_submit.
+                    // Передаём и код ответа, и его русское название.
                     try {
                         if (typeof ym === 'function') {
                             ym(115745795, 'reachGoal', 'survey_submit', {
-                                survey_answer: surveyValue
+                                survey_answer: surveyValue,
+                                survey_answer_text: surveyLabel
                             });
                         }
                     } catch (err) {
