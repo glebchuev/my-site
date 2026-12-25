@@ -506,18 +506,37 @@
             });
         })();
 
-        // === ОБРАБОТКА МИНИ-ОПРОСА ===
+        // === ОБРАБОТКА МИНИ-ОПРОСА С ОТПРАВКОЙ ЦЕЛИ В ЯНДЕКС.МЕТРИКУ ===
         (function() {
             const submitBtn = document.getElementById('submitSurveyBtn');
             const successOverlay = document.getElementById('surveySuccess');
             const resetBtn = document.getElementById('resetSurveyBtn');
 
             submitBtn.addEventListener('click', function() {
+                // Получаем выбранный вариант ответа (photos / audio / tree / book)
+                const selectedOption = document.querySelector('input[name="survey"]:checked');
+                const surveyValue = selectedOption ? selectedOption.value : 'not_selected';
+
                 submitBtn.disabled = true;
                 const originalText = submitBtn.textContent;
                 submitBtn.textContent = 'Отправляем...';
 
                 setTimeout(() => {
+                    // Отправляем цель в Яндекс.Метрику.
+                    // Идентификатор счётчика — 115745795 (уже есть в <head>).
+                    // Идентификатор цели — survey_submit (должен быть создан в интерфейсе Метрики).
+                    // Параметр survey_answer — выбранный вариант ответа.
+                    try {
+                        if (typeof ym === 'function') {
+                            ym(115745795, 'reachGoal', 'survey_submit', {
+                                survey_answer: surveyValue
+                            });
+                        }
+                    } catch (err) {
+                        // Метрика могла не загрузиться (например, заблокирована) — не мешаем работе интерфейса
+                        console.warn('Yandex.Metrika reachGoal error:', err);
+                    }
+
                     successOverlay.classList.add('visible');
                     submitBtn.disabled = false;
                     submitBtn.textContent = originalText;
