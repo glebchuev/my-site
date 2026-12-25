@@ -531,9 +531,8 @@
                     try {
                         if (typeof ym === 'function') {
                             ym(115745795, 'reachGoal', 'survey_submit', {
-                                survey_answer: surveyValue,
-                                survey_answer_text: surveyLabel
-                            });
+                            survey_answer_text: surveyLabel
+                    });
                         }
                     } catch (err) {
                         // Метрика могла не загрузиться (например, заблокирована) — не мешаем работе интерфейса
