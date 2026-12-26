@@ -20,6 +20,39 @@
     <link rel="icon" type="image/png" href="assets/logo.png">
     <link rel="stylesheet" href="style12.css">
     <style>
+        /* Логотип в шапке */
+        .logo img {
+            height: 90px;
+            width: auto;
+            display: block;
+        }
+
+        /* Верхний обзорный блок */
+        .overview-section {
+            padding: 5rem 0;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+        .overview-section h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+        }
+        .overview-section p {
+            font-size: 1.2rem;
+            color: var(--color-text-light);
+            margin-bottom: 2rem;
+        }
+
+        /* Коллаж справа */
+        .collage-box {
+            position: relative;
+            height: 480px;
+            width: 100%;
+        }
+
         /* Стили для страницы возможностей */
         .feature-section {
             padding: var(--spacing-xl) 0;
@@ -83,18 +116,187 @@
             display: block;
         }
 
+        /* Макет таймлайна */
+        .timeline-mockup {
+            padding: 1rem 1.5rem;
+            background-color: #FCFAF5;
+            min-height: 400px;
+            height: auto;
+            padding-bottom: 1rem;
+        }
+        .timeline-month {
+            margin-left: 8px;
+            padding-left: 2rem;
+            border-left: 2px solid rgba(26, 42, 64, 0.3);
+            padding-bottom: 1rem;
+        }
+        .timeline-card {
+            background: white;
+            padding: 1.2rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow-sm);
+            margin-bottom: 1rem;
+            border-left: 3px solid var(--color-accent);
+        }
+        .timeline-card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 0.8rem;
+        }
+
+        /* Дерево и видео */
+        .tree-box {
+            height: 600px;
+        }
+        .video-box video {
+            min-height: 400px;
+        }
+
+        /* CTA заголовок */
+        .cta-heading {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
         /* Стили для блока ИИ (светлый терракотовый фон) */
         .ai-section {
-            background-color: #FCF6F2; /* Очень светлый, теплый оттенок */
+            background-color: #FCF6F2;
             border-top: 1px solid rgba(179, 92, 55, 0.1);
             border-bottom: 1px solid rgba(179, 92, 55, 0.1);
         }
 
+        /* Подвал */
+        .site-footer-custom {
+            background-color: var(--color-primary);
+            color: rgba(255,255,255,0.7);
+            padding: var(--spacing-lg) 0;
+        }
+        .footer-grid-custom {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+        .footer-logo-img {
+            height: 70px;
+            width: auto;
+            display: block;
+        }
+
+        /* Планшеты и мобильные */
         @media (max-width: 900px) {
-            .feature-row { grid-template-columns: 1fr; gap: 2rem; text-align: center; }
-            .feature-row:nth-child(even) .feature-image { grid-row: 1; }
-            .feature-content ul li { text-align: left; }
-            .visual-box { min-height: 300px; }
+            .overview-section {
+                grid-template-columns: 1fr;
+                padding: 2.5rem 0;
+                gap: 2.5rem;
+                text-align: center;
+            }
+            .overview-section h1 {
+                font-size: 2.2rem;
+            }
+            .overview-section p {
+                font-size: 1rem;
+                margin-bottom: 1rem;
+            }
+            .collage-box {
+                height: 340px;
+            }
+            .collage-box img {
+                height: 240px !important;
+            }
+
+            .feature-row {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+                text-align: center;
+            }
+            .feature-row:nth-child(even) .feature-image {
+                grid-row: 1;
+            }
+            .feature-content h2 {
+                font-size: 1.9rem;
+            }
+            .feature-content p {
+                font-size: 1rem;
+            }
+            .feature-content ul li {
+                text-align: left;
+            }
+
+            .visual-box {
+                min-height: 240px;
+            }
+            .tree-box {
+                height: 380px !important;
+            }
+            .video-box video {
+                min-height: 260px !important;
+            }
+            .timeline-mockup {
+                padding: 1rem !important;
+            }
+            .timeline-month {
+                padding-left: 1rem !important;
+                margin-left: 4px !important;
+            }
+            .timeline-card {
+                padding: 0.9rem !important;
+            }
+            .timeline-card-top {
+                flex-wrap: wrap;
+                gap: 0.5rem;
+            }
+
+            .cta-heading {
+                font-size: 1.9rem;
+            }
+            .footer-grid-custom {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+            .logo img {
+                height: 56px;
+            }
+            .footer-logo-img {
+                height: 50px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .overview-section {
+                padding: 1.5rem 0 2rem;
+            }
+            .overview-section h1 {
+                font-size: 1.8rem;
+            }
+            .overview-section h1 br {
+                display: none;
+            }
+            .collage-box {
+                height: 280px;
+            }
+            .collage-box img {
+                height: 200px !important;
+            }
+            .feature-content h2 {
+                font-size: 1.6rem;
+            }
+            .feature-content p {
+                font-size: 0.98rem;
+            }
+            .feature-content ul li {
+                font-size: 0.95rem;
+            }
+            .tree-box {
+                height: 280px !important;
+            }
+            .cta-heading {
+                font-size: 1.6rem;
+            }
+            .site-footer-custom {
+                padding: 2.5rem 0;
+            }
         }
     </style>
 </head>
@@ -103,8 +305,8 @@
     <!-- ШАПКА -->
     <header class="header">
         <div class="container header-inner">
-            <a href="index.html" class="logo" style="display: flex; align-items: center; gap: 10px; margin-left: -25px;">
-                <img src="assets/logo.png" alt="Логотип" style="height: 90px; width: auto; display: block;">
+            <a href="index.html" class="logo">
+                <img src="assets/logo.png" alt="Логотип">
                 <div style="display: flex; flex-direction: column; line-height: 1.1;">
                     <span style="font-size: 1.4rem; font-weight: bold;">Живая Летопись</span>
                     <span style="font-family: var(--font-body); font-size: 0.8rem; color: var(--color-text-light); letter-spacing: 1px; text-transform: uppercase;">Living Chronicle</span>
@@ -124,19 +326,19 @@
     </header>
 
        <!-- ВЕРХНЯЯ ЧАСТЬ (ОБЩАЯ КОНЦЕПЦИЯ И КОЛЛАЖ) -->
-    <section class="container" style="padding: 5rem 0; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;">
+    <section class="container overview-section">
         
         <!-- Левая колонка: Текст -->
         <div>
             <div class="tag">Обзор системы</div>
-            <h1 style="font-size: 3.5rem; margin-bottom: 1.5rem; line-height: 1.1;">Всё для сохранения истории <br><span style="color: var(--color-accent);">в одном месте</span></h1>
-            <p style="font-size: 1.2rem; color: var(--color-text-light); margin-bottom: 2rem;">
+            <h1>Всё для сохранения истории <br><span style="color: var(--color-accent);">в одном месте</span></h1>
+            <p>
                 «Живая Летопись» объединяет разрозненные снимки, письма и воспоминания в единую структуру. Узнайте, как каждый раздел помогает создать вашу семейную книгу.
             </p>
         </div>
         
         <!-- Правая колонка: Коллаж (Связь времен) -->
-        <div style="position: relative; height: 480px; width: 100%;">
+        <div class="collage-box">
             
             <!-- ЗАДНЯЯ КАРТИНКА (Прошлое: винтажный скрапбукинг) -->
             <img src="assets/collage-back.jpeg" 
@@ -183,23 +385,23 @@
                 </div>
                 <div class="feature-image">
                     <!-- МАКЕТ ТАЙМЛАЙНА -->
-                    <div class="visual-box" style="padding: 1rem 1.5rem; background-color: #FCFAF5; min-height: 400px; height: auto; padding-bottom: 1rem;">
+                    <div class="visual-box timeline-mockup">
                         
                         <!-- ================= 2000 ГОД ================= -->
                         <div style="position: relative; margin-bottom: 2rem;">
                             <!-- Заголовок года -->
                             <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 1.5rem;">
-                                <div style="width: 18px; height: 18px; background-color: var(--color-primary); border-radius: 50%; z-index: 2; box-shadow: 0 0 0 4px #FCFAF5;"></div>
+                                <div style="width: 18px; height: 18px; background-color: var(--color-primary); border-radius: 50%; z-index: 2; box-shadow: 0 0 0 4px #FCFAF5; flex-shrink: 0;"></div>
                                 <div style="font-family: var(--font-heading); font-size: 1.8rem; font-weight: bold; color: var(--color-primary);">2000 год</div>
                             </div>
                             
                             <!-- --- МАРТ 2000 --- -->
-                            <div style="margin-left: 8px; padding-left: 2rem; border-left: 2px solid rgba(26, 42, 64, 0.3); padding-bottom: 1rem;">
+                            <div class="timeline-month">
                                 <div style="font-weight: 600; color: var(--color-accent); margin-bottom: 1rem; font-size: 1.1rem; margin-top: -5px;">Март 2000</div>
                                 
                                 <!-- История 1 -->
-                                <div style="background: white; padding: 1.2rem; border-radius: 8px; box-shadow: var(--shadow-sm); margin-bottom: 1rem; border-left: 3px solid var(--color-accent);">
-                                    <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.8rem;">
+                                <div class="timeline-card">
+                                    <div class="timeline-card-top">
                                         <div style="font-weight: 600; color: var(--color-primary); font-size: 1rem;">Переезд в новую квартиру</div>
                                         <div style="display: flex; gap: 8px; align-items: center;">
                                             <div style="display: flex; align-items: center; gap: 4px; font-size: 0.75rem; font-weight: 600; background-color: #F0F0F0; color: #555; padding: 3px 8px; border-radius: 12px;">
@@ -226,8 +428,8 @@
                                 </div>
 
                                 <!-- История 2 -->
-                                <div style="background: white; padding: 1.2rem; border-radius: 8px; box-shadow: var(--shadow-sm); margin-bottom: 1rem; border-left: 3px solid var(--color-accent);">
-                                    <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.8rem;">
+                                <div class="timeline-card">
+                                    <div class="timeline-card-top">
                                         <div style="font-weight: 600; color: var(--color-primary); font-size: 1rem;">День рождения Анны</div>
                                         <div style="display: flex; gap: 8px; align-items: center;">
                                             <div style="display: flex; align-items: center; gap: 4px; font-size: 0.75rem; font-weight: 600; background-color: #F0F0F0; color: #555; padding: 3px 8px; border-radius: 12px;">
@@ -254,10 +456,10 @@
                         <!-- ================= 2001 ГОД ================= -->
                         <div style="position: relative;">
                             <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 1.5rem;">
-                                <div style="width: 18px; height: 18px; background-color: var(--color-primary); border-radius: 50%; z-index: 2; box-shadow: 0 0 0 4px #FCFAF5;"></div>
+                                <div style="width: 18px; height: 18px; background-color: var(--color-primary); border-radius: 50%; z-index: 2; box-shadow: 0 0 0 4px #FCFAF5; flex-shrink: 0;"></div>
                                 <div style="font-family: var(--font-heading); font-size: 1.8rem; font-weight: bold; color: var(--color-primary);">2001 год</div>
                             </div>
-          
+                        </div>
                     </div>
                 </div>
             </div>
@@ -271,10 +473,9 @@
             <div class="feature-image">
                 
                 <!-- КАРТИНКА ДЕРЕВА -->
-                <div class="visual-box" style="background-color: #FCFAF5; height: 600px; position: relative; overflow: hidden; border-radius: 16px; box-shadow: var(--shadow-md);">
+                <div class="visual-box tree-box" style="background-color: #FCFAF5; position: relative; overflow: hidden; border-radius: 16px; box-shadow: var(--shadow-md);">
                     <img src="assets/family-tree1.jpeg" 
-                         alt="Семейное дерево" 
-                         style="width: 100%; height: 100%; object-fit: cover; display: block;">
+                         alt="Семейное дерево">
                 </div>
             </div>
 
@@ -305,7 +506,6 @@
                     </ul>
                 </div>
                 <div class="feature-image">
-                    <!-- ИЗМЕНЕННЫЙ БЛОК ДЛЯ КАРТИНКИ: убрана обрезка, картинка показывается целиком -->
                     <div style="border-radius: 16px; overflow: hidden; box-shadow: 0 20px 40px rgba(26, 42, 64, 0.15); background-color: #F8F5EF;">
                         <img src="assets/feature-book2.jpg" 
                              alt="Пример цифровой книги" 
@@ -322,16 +522,15 @@
             <div class="feature-row">
                 <div class="feature-image">
                     <!-- Контейнер для видео -->
-                    <div class="visual-box" style="box-shadow: 0 15px 35px rgba(179, 92, 55, 0.15); overflow: hidden; border-radius: 16px; background-color: #000;">
+                    <div class="visual-box video-box" style="box-shadow: 0 15px 35px rgba(179, 92, 55, 0.15); overflow: hidden; border-radius: 16px; background-color: #000;">
                         
-                        <!-- Вставка видео -->
                         <video width="100%" 
                                height="100%" 
                                autoplay 
                                loop 
                                muted 
                                playsinline 
-                               style="object-fit: cover; display: block; min-height: 400px;">
+                               style="object-fit: cover; display: block; width: 100%;">
                             <source src="assets/ai-video.mp4" type="video/mp4">
                             Ваш браузер не поддерживает видео.
                         </video>
@@ -354,7 +553,7 @@
     <!-- ФИНАЛЬНЫЙ ПРИЗЫВ К ДЕЙСТВИЮ (CTA) -->
     <section class="section" style="background-color: var(--color-bg); text-align: center;">
         <div class="container">
-            <h2 style="font-size: 2.5rem; margin-bottom: 1rem;">Попробуйте все возможности</h2>
+            <h2 class="cta-heading">Попробуйте все возможности</h2>
             <p style="color: var(--color-text-light); margin-bottom: 2rem; max-width: 600px; margin-left: auto; margin-right: auto;">
                 Начните с бесплатного тарифа, чтобы понять, как ваша история может зазвучать по-новому.
             </p>
@@ -363,11 +562,11 @@
     </section>
 
     <!-- ПОДВАЛ -->
-    <footer style="background-color: var(--color-primary); color: rgba(255,255,255,0.7); padding: var(--spacing-lg) 0;">
-        <div class="container" style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 2rem;">
+    <footer class="site-footer-custom">
+        <div class="container footer-grid-custom">
             <div>
-                <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 1rem; margin-left: -20px;">
-                    <img src="assets/logo.png" alt="Логотип" style="height: 70px; width: auto; display: block;">
+                <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 1rem;">
+                    <img src="assets/logo.png" alt="Логотип" class="footer-logo-img">
                     <div style="display: flex; flex-direction: column; line-height: 1.1;">
                         <h4 style="color: var(--color-white); margin: 0; font-size: 1.2rem;">Живая Летопись</h4>
                         <span style="font-size: 0.75rem; color: rgba(255,255,255,0.5); letter-spacing: 1px; text-transform: uppercase;">Living Chronicle</span>
