@@ -1,16 +1,14 @@
 :root {
-  --color-bg: #F5EEDF;          /* Бумажный фон */
-  --color-primary: #1F3A5F;     /* Глубокий синий */
-  --color-success: #5B8C3E;     /* Живой зелёный */
-  --color-accent: #B85C38;      /* Терракота памяти */
-
-  --color-accent-hover: #9E4B2D;
-  --color-primary-hover: #162C49;
-  --color-success-bg: #EBF2E4;
-  --color-text: #1F2A37;
-  --color-text-light: #5F6B78;
+  /* Палитра */
+  --color-bg: #F8F5EF;
+  --color-primary: #1A2A40;
+  --color-success: #5D7A52;
+  --color-success-bg: #EBF0E8;
+  --color-accent: #B35C37;
+  --color-accent-hover: #944A2B;
+  --color-text: #2C2E33;
+  --color-text-light: #6C7078;
   --color-white: #FFFFFF;
-}
 
   /* Шрифты */
   --font-heading: 'Georgia', 'Times New Roman', serif;
