@@ -1,15 +1,3 @@
-Чтобы сделать опрос с **множественным выбором**, нужно заменить радиокнопки (`type="radio"`) на чекбоксы (`type="checkbox"`), разрешить снимать галочки и в JavaScript собирать все отмеченные варианты через `querySelectorAll`.
-
-### Что изменено
-
-1. В блоке опроса `type="radio"` заменён на `type="checkbox"`. У первого пункта оставлен `checked` по умолчанию, остальные можно отмечать дополнительно.
-2. В подзаголовок опроса добавлена подсказка «(можно выбрать несколько вариантов)».
-3. В CSS селектор `.survey-option input[type="radio"]` заменён на `input[type="checkbox"]` (стили размера и цвета остались прежними).
-4. В JS вместо `querySelector` используется `querySelectorAll('input[name="survey"]:checked')`, а выбранные ответы склеиваются через запятую в одну строку `survey_answer_text` — так они корректно попадут в Яндекс.Метрику.
-
-Полный обновлённый код `contacts.html`:
-
-```html
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -137,7 +125,7 @@
         .survey-option:hover {
             background-color: rgba(26, 42, 64, 0.03);
         }
-        .survey-option input[type="checkbox"] {
+        .survey-option input[type="radio"] {
             accent-color: var(--color-accent);
             width: 18px;
             height: 18px;
@@ -439,22 +427,22 @@
                 <div>
                     <div class="tag" style="margin-bottom: 1rem;">Мини-опрос</div>
                     <h3>Помогите нам стать лучше</h3>
-                    <p style="color: var(--color-text-light); font-size: 0.95rem; margin-bottom: 1.8rem;">Что для вас важнее всего в сохранении истории семьи? (можно выбрать несколько вариантов)</p>
+                    <p style="color: var(--color-text-light); font-size: 0.95rem; margin-bottom: 1.8rem;">Что для вас важнее всего в сохранении истории семьи?</p>
                     
                     <div class="survey-option">
-                        <input type="checkbox" id="q1" name="survey" value="photos" data-answer="Собрать все фотографии в одном месте" checked>
+                        <input type="radio" id="q1" name="survey" value="photos" data-answer="Собрать все фотографии в одном месте" checked>
                         <label for="q1">Собрать все фотографии в одном месте</label>
                     </div>
                     <div class="survey-option">
-                        <input type="checkbox" id="q2" name="survey" value="audio" data-answer="Записать голосовые воспоминания родных">
+                        <input type="radio" id="q2" name="survey" value="audio" data-answer="Записать голосовые воспоминания родных">
                         <label for="q2">Записать голосовые воспоминания родных</label>
                     </div>
                     <div class="survey-option">
-                        <input type="checkbox" id="q3" name="survey" value="tree" data-answer="Создать красивое генеалогическое дерево">
+                        <input type="radio" id="q3" name="survey" value="tree" data-answer="Создать красивое генеалогическое дерево">
                         <label for="q3">Создать красивое генеалогическое дерево</label>
                     </div>
                     <div class="survey-option">
-                        <input type="checkbox" id="q4" name="survey" value="book" data-answer="Напечатать роскошную книгу памяти">
+                        <input type="radio" id="q4" name="survey" value="book" data-answer="Напечатать роскошную книгу памяти">
                         <label for="q4">Напечатать роскошную книгу памяти</label>
                     </div>
                 </div>
@@ -629,20 +617,15 @@
             });
         })();
 
-        // === ОБРАБОТКА МИНИ-ОПРОСА (МНОЖЕСТВЕННЫЙ ВЫБОР) С ОТПРАВКОЙ В ЯНДЕКС.МЕТРИКУ ===
+        // === ОБРАБОТКА МИНИ-ОПРОСА С ОТПРАВКОЙ ЦЕЛИ В ЯНДЕКС.МЕТРИКУ ===
         (function() {
             const submitBtn = document.getElementById('submitSurveyBtn');
             const successOverlay = document.getElementById('surveySuccess');
             const resetBtn = document.getElementById('resetSurveyBtn');
 
             submitBtn.addEventListener('click', function() {
-                const selectedOptions = document.querySelectorAll('input[name="survey"]:checked');
-
-                // Собираем русские названия всех выбранных пунктов через запятую
-                const labels = Array.from(selectedOptions).map(function(opt) {
-                    return opt.dataset.answer;
-                });
-                const surveyLabel = labels.length ? labels.join(', ') : 'не выбран';
+                const selectedOption = document.querySelector('input[name="survey"]:checked');
+                const surveyLabel = selectedOption ? selectedOption.dataset.answer : 'не выбран';
 
                 submitBtn.disabled = true;
                 const originalText = submitBtn.textContent;
@@ -673,4 +656,3 @@
 
 </body>
 </html>
-```
