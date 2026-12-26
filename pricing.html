@@ -20,10 +20,33 @@
     <link rel="icon" type="image/png" href="assets/logo.png">
     <link rel="stylesheet" href="style12.css">
     <style>
+        .logo-img {
+            height: 90px;
+            width: auto;
+            display: block;
+        }
+
+        /* Заголовок страницы */
+        .pricing-hero {
+            text-align: center;
+            padding: clamp(2.5rem, 6vw, 5rem) 0 clamp(1.5rem, 4vw, 2rem);
+        }
+        .pricing-hero h1 {
+            font-size: clamp(2rem, 7vw, 3.5rem);
+            line-height: 1.15;
+            margin-bottom: 1rem;
+        }
+        .pricing-hero p {
+            font-size: clamp(1rem, 2.5vw, 1.2rem);
+            color: var(--color-text-light);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
         /* Стили для страницы тарифов */
         .pricing-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
             gap: 2rem;
             align-items: stretch;
             margin-top: 3rem;
@@ -69,6 +92,7 @@
             font-weight: 600;
             text-transform: uppercase;
             letter-spacing: 1px;
+            white-space: nowrap;
         }
 
         .price {
@@ -121,6 +145,7 @@
         .credit-pack {
             display: flex;
             justify-content: space-between;
+            gap: 1rem;
             background: rgba(255,255,255,0.1);
             padding: 12px 20px;
             border-radius: 8px;
@@ -137,11 +162,73 @@
             text-align: center;
             margin-top: 4rem;
         }
+        .book-options {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+        .book-option-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border: 1px solid rgba(26,42,64,0.1);
+            min-width: 200px;
+        }
+
+        /* Подвал */
+        .site-footer-custom {
+            background-color: var(--color-primary);
+            color: rgba(255,255,255,0.7);
+            padding: var(--spacing-lg) 0;
+            margin-top: var(--spacing-xl);
+        }
+        .footer-grid-custom {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+        .footer-logo-img {
+            height: 70px;
+            width: auto;
+            display: block;
+        }
 
         @media (max-width: 900px) {
             .pricing-card.popular { transform: scale(1); }
             .pricing-card.popular:hover { transform: translateY(-5px); }
             .credits-box { grid-template-columns: 1fr; gap: 2rem; }
+            .logo-img { height: 56px; }
+            .footer-logo-img { height: 50px; }
+            .footer-grid-custom { flex-direction: column; gap: 1.5rem; }
+        }
+
+        @media (max-width: 600px) {
+            .pricing-card {
+                padding: 1.75rem 1.25rem;
+            }
+            .price {
+                font-size: 2rem;
+            }
+            .credits-box {
+                padding: 1.5rem;
+            }
+            .book-banner {
+                padding: 1.5rem;
+            }
+            .book-options {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            .book-option-card {
+                min-width: 0;
+                width: 100%;
+            }
+            .site-footer-custom {
+                padding: 2.5rem 0;
+                margin-top: 3rem;
+            }
         }
     </style>
 </head>
@@ -150,8 +237,8 @@
     <!-- ШАПКА -->
     <header class="header">
         <div class="container header-inner">
-            <a href="index.html" class="logo" style="display: flex; align-items: center; gap: 10px; margin-left: -25px;">
-                <img src="assets/logo.png" alt="Логотип" style="height: 90px; width: auto; display: block;">
+            <a href="index.html" class="logo">
+                <img src="assets/logo.png" alt="Логотип" class="logo-img">
                 <div style="display: flex; flex-direction: column; line-height: 1.1;">
                     <span style="font-size: 1.4rem; font-weight: bold;">Живая Летопись</span>
                     <span style="font-family: var(--font-body); font-size: 0.8rem; color: var(--color-text-light); letter-spacing: 1px; text-transform: uppercase;">Living Chronicle</span>
@@ -171,10 +258,10 @@
     </header>
 
     <!-- ЗАГОЛОВОК СТРАНИЦЫ -->
-    <section class="container" style="text-align: center; padding: 5rem 0 2rem;">
+    <section class="container pricing-hero">
         <div class="tag">Прозрачные условия</div>
-        <h1 style="font-size: 3.5rem; margin-bottom: 1rem;">Выберите свой формат</h1>
-        <p style="font-size: 1.2rem; color: var(--color-text-light); max-width: 700px; margin: 0 auto;">
+        <h1>Выберите свой формат</h1>
+        <p>
             Начните собирать историю бесплатно. Если захотите открыть все возможности ИИ и увеличить пространство — выберите подходящий тариф.
         </p>
     </section>
@@ -183,9 +270,8 @@
     <section class="container" style="padding-bottom: 5rem;">
         <div class="pricing-grid">
             
-                        <!-- БЕСПЛАТНЫЙ (ПРОБНЫЙ) -->
+            <!-- БЕСПЛАТНЫЙ (ПРОБНЫЙ) -->
             <div class="pricing-card" style="position: relative;">
-                <!-- Бейдж пробного периода -->
                 <div style="position: absolute; top: 20px; right: 20px; background-color: var(--color-success-bg); color: var(--color-success); padding: 4px 10px; border-radius: 12px; font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;">14 дней</div>
                 
                 <h3 style="font-size: 1.5rem; margin-bottom: 0.5rem;">Бесплатный</h3>
@@ -242,7 +328,7 @@
     <section class="container">
         <div class="credits-box">
             <div>
-                <h3 style="font-size: 2rem; margin-bottom: 1rem;">Как работают кредиты?</h3>
+                <h3 style="font-size: clamp(1.5rem, 4vw, 2rem); margin-bottom: 1rem;">Как работают кредиты?</h3>
                 <p>Кредит — это единица оплаты ИИ-действий. <strong>1 кредит = 1 оживление фото</strong> (или 2 кредита за короткое видео). Кредиты из подписки сгорают в конце месяца, но вы всегда можете докупить пакет.</p>
                 <p style="font-size: 0.9rem; color: rgba(255,255,255,0.6);">Купленные пакеты действуют 12 месяцев. При ошибке обработки кредит возвращается.</p>
             </div>
@@ -270,20 +356,20 @@
     <!-- БЛОК КНИГИ -->
     <section class="container">
         <div class="book-banner">
-            <h3 style="font-size: 2rem; color: var(--color-primary); margin-bottom: 1rem;">Разовые услуги: Книга</h3>
+            <h3 style="font-size: clamp(1.5rem, 4vw, 2rem); color: var(--color-primary); margin-bottom: 1rem;">Разовые услуги: Книга</h3>
             <p style="color: var(--color-text-light); max-width: 700px; margin: 0 auto 2rem;">
                 Создайте цифровую летопись или закажите роскошную печатную версию. Цена зависит от количества страниц (от 50 до 150 стр.).
             </p>
-            <div style="display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap;">
-                <div style="background: white; padding: 1.5rem; border-radius: 8px; border: 1px solid rgba(26,42,64,0.1); min-width: 200px;">
+            <div class="book-options">
+                <div class="book-option-card">
                     <div style="font-weight: 600; color: var(--color-primary);">Цифровая «Обычная»</div>
                     <div style="font-size: 1.5rem; color: var(--color-accent); margin-top: 0.5rem;">от 12 000 ₽</div>
                 </div>
-                <div style="background: white; padding: 1.5rem; border-radius: 8px; border: 1px solid rgba(26,42,64,0.1); min-width: 200px;">
+                <div class="book-option-card">
                     <div style="font-weight: 600; color: var(--color-primary);">Цифровая «Живая»</div>
                     <div style="font-size: 1.5rem; color: var(--color-accent); margin-top: 0.5rem;">от 15 000 ₽</div>
                 </div>
-                <div style="background: white; padding: 1.5rem; border-radius: 8px; border: 1px solid rgba(26,42,64,0.1); min-width: 200px;">
+                <div class="book-option-card">
                     <div style="font-weight: 600; color: var(--color-primary);">Печать книги</div>
                     <div style="font-size: 1.5rem; color: var(--color-accent); margin-top: 0.5rem;">от 4 200 ₽</div>
                 </div>
@@ -295,11 +381,11 @@
     </section>
 
     <!-- ПОДВАЛ -->
-    <footer style="background-color: var(--color-primary); color: rgba(255,255,255,0.7); padding: var(--spacing-lg) 0; margin-top: var(--spacing-xl);">
-        <div class="container" style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 2rem;">
+    <footer class="site-footer-custom">
+        <div class="container footer-grid-custom">
             <div>
-                <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 1rem; margin-left: -20px;">
-                    <img src="assets/logo.png" alt="Логотип" style="height: 70px; width: auto; display: block;">
+                <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 1rem;">
+                    <img src="assets/logo.png" alt="Логотип" class="footer-logo-img">
                     <div style="display: flex; flex-direction: column; line-height: 1.1;">
                         <h4 style="color: var(--color-white); margin: 0; font-size: 1.2rem;">Живая Летопись</h4>
                         <span style="font-size: 0.75rem; color: rgba(255,255,255,0.5); letter-spacing: 1px; text-transform: uppercase;">Living Chronicle</span>
