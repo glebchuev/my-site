@@ -26,13 +26,14 @@
             display: block;
         }
 
-        /* Главный экран страницы */
+               /* Главный экран страницы */
         .about-hero {
             min-height: 60vh;
             grid-template-columns: 1fr 1.5fr;
             gap: 2rem;
             align-items: start;
             padding-top: 4rem;
+            padding-bottom: 6rem; /* увеличили отступ до синего блока */
         }
         .about-hero-image {
             display: flex;
@@ -40,6 +41,7 @@
             overflow: hidden;
             border-radius: 12px;
             box-shadow: 0 25px 50px rgba(26, 42, 64, 0.2);
+            margin-bottom: 1rem; /* фото визуально выше */
         }
         .about-hero-image img {
             width: 100%;
