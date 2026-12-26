@@ -19,14 +19,117 @@
     <title>О продукте | Живая Летопись</title>
     <link rel="icon" type="image/png" href="assets/logo.png">
     <link rel="stylesheet" href="style12.css">
+    <style>
+        .logo-img {
+            height: 90px;
+            width: auto;
+            display: block;
+        }
+
+        /* Главный экран страницы */
+        .about-hero {
+            min-height: 60vh;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 2rem;
+            align-items: start;
+            padding-top: 4rem;
+        }
+        .about-hero-image {
+            display: flex;
+            justify-content: flex-end;
+            overflow: hidden;
+            border-radius: 12px;
+            box-shadow: 0 25px 50px rgba(26, 42, 64, 0.2);
+        }
+        .about-hero-image img {
+            width: 100%;
+            aspect-ratio: 15 / 14;
+            object-fit: cover;
+            object-position: 75% center;
+            transform: scale(1.6);
+            transform-origin: 75% center;
+            border-radius: 12px;
+        }
+
+        /* Манифест */
+        .manifesto-quote {
+            font-family: 'Georgia', serif;
+            font-size: clamp(4rem, 12vw, 8rem);
+            color: var(--color-accent);
+            opacity: 0.5;
+            position: absolute;
+            top: -40px;
+            left: 20px;
+            line-height: 1;
+            pointer-events: none;
+        }
+
+        /* Подвал */
+        .site-footer-custom {
+            background-color: var(--color-primary);
+            color: rgba(255,255,255,0.7);
+            padding: var(--spacing-lg) 0;
+        }
+        .footer-grid-custom {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+        .footer-logo-img {
+            height: 70px;
+            width: auto;
+            display: block;
+        }
+
+        @media (max-width: 900px) {
+            .about-hero {
+                grid-template-columns: 1fr;
+                padding-top: 2rem;
+                gap: 2rem;
+                text-align: center;
+                min-height: auto;
+            }
+            .about-hero-image {
+                justify-content: center;
+            }
+            .about-hero-image img {
+                transform: scale(1.2);
+                aspect-ratio: 16 / 10;
+            }
+            .manifesto-quote {
+                top: -30px;
+                left: 10px;
+            }
+            .logo-img { height: 56px; }
+            .footer-logo-img { height: 50px; }
+            .footer-grid-custom { flex-direction: column; gap: 1.5rem; }
+        }
+
+        @media (max-width: 600px) {
+            .about-hero {
+                padding-top: 1.5rem;
+            }
+            .about-hero-image img {
+                transform: scale(1.1);
+            }
+            .manifesto-quote {
+                font-size: 3.5rem;
+                top: -20px;
+            }
+            .site-footer-custom {
+                padding: 2.5rem 0;
+            }
+        }
+    </style>
 </head>
 <body>
 
     <!-- ШАПКА -->
     <header class="header">
         <div class="container header-inner">
-            <a href="index.html" class="logo" style="display: flex; align-items: center; gap: 10px; margin-left: -25px;">
-                <img src="assets/logo.png" alt="Логотип" style="height: 90px; width: auto; display: block;">
+            <a href="index.html" class="logo">
+                <img src="assets/logo.png" alt="Логотип" class="logo-img">
                 <div style="display: flex; flex-direction: column; line-height: 1.1;">
                     <span style="font-size: 1.4rem; font-weight: bold;">Живая Летопись</span>
                     <span style="font-family: var(--font-body); font-size: 0.8rem; color: var(--color-text-light); letter-spacing: 1px; text-transform: uppercase;">Living Chronicle</span>
@@ -46,7 +149,7 @@
     </header>
 
     <!-- ГЛАВНЫЙ ЭКРАН СТРАНИЦЫ -->
-    <section class="container hero" style="min-height: 60vh; grid-template-columns: 1fr 1.5fr; gap: 2rem; align-items: start; padding-top: 4rem;">
+    <section class="container hero about-hero">
         
         <div class="hero-content">
             <div class="tag">Философия проекта</div>
@@ -59,24 +162,17 @@
             </p>
         </div>
         
-        <div class="hero-image" style="display: flex; justify-content: flex-end; overflow: hidden; border-radius: 12px; box-shadow: 0 25px 50px rgba(26, 42, 64, 0.2); transform: translateY(0px);">
+        <div class="hero-image about-hero-image">
             <img src="assets/about-hero.jpeg" 
-                 alt="Планшет с историей на фоне старых фотографий" 
-                 style="width: 100%; 
-                        aspect-ratio: 15 / 14;
-                        object-fit: cover; 
-                        object-position: 75% center;
-                        transform: scale(1.6);
-                        transform-origin: 75% center;
-                        border-radius: 12px;">
+                 alt="Планшет с историей на фоне старых фотографий">
         </div>
     </section>
 
     <!-- МАНИФЕСТ (ЦИТАТА) -->
-    <section class="manifesto-section">
+    <section class="manifesto-section" style="overflow: hidden;">
         <div class="container" style="position: relative;">
             
-            <div style="font-family: 'Georgia', serif; font-size: 8rem; color: var(--color-accent); opacity: 0.5; position: absolute; top: -40px; left: 20px; line-height: 1;">“</div>
+            <div class="manifesto-quote">“</div>
             
             <div class="manifesto-text" style="position: relative; z-index: 2;">
                 Память не измеряется гигабайтами. Это взгляды, голоса и истории, которые мы обязаны передать дальше.
@@ -93,7 +189,7 @@
             <h2 class="section-title">Как устроен продукт</h2>
             <p class="section-subtitle">Четыре связанных раздела, которые превращают разрозненные снимки в единую летопись.</p>
             
-                        <div class="system-grid">
+            <div class="system-grid">
                 
                 <!-- Раздел 1: Профиль (СИНИЙ) -->
                 <div class="system-item" style="border-top: 4px solid var(--color-primary);">
@@ -161,6 +257,7 @@
                 </div>
 
             </div>
+        </div>
     </section>
 
     <!-- ИИ ФУНКЦИИ -->
@@ -201,11 +298,11 @@
     </section>
 
     <!-- ПОДВАЛ -->
-    <footer style="background-color: var(--color-primary); color: rgba(255,255,255,0.7); padding: var(--spacing-lg) 0;">
-        <div class="container" style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 2rem;">
+    <footer class="site-footer-custom">
+        <div class="container footer-grid-custom">
             <div>
-                <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 1rem; margin-left: -20px;">
-                    <img src="assets/logo.png" alt="Логотип" style="height: 70px; width: auto; display: block;">
+                <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 1rem;">
+                    <img src="assets/logo.png" alt="Логотип" class="footer-logo-img">
                     <div style="display: flex; flex-direction: column; line-height: 1.1;">
                         <h4 style="color: var(--color-white); margin: 0; font-size: 1.2rem;">Живая Летопись</h4>
                         <span style="font-size: 0.75rem; color: rgba(255,255,255,0.5); letter-spacing: 1px; text-transform: uppercase;">Living Chronicle</span>
