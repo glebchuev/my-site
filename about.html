@@ -83,20 +83,21 @@
             width: auto;
             display: block;
         }
-
         @media (max-width: 900px) {
             .about-hero {
                 grid-template-columns: 1fr;
                 padding-top: 2rem;
-                gap: 2rem;
+                padding-bottom: 4rem; /* зазор до синего фона */
+                gap: 1.25rem;
                 text-align: center;
                 min-height: auto;
             }
             .about-hero-image {
                 justify-content: center;
+                margin-bottom: 1.5rem;
             }
             .about-hero-image img {
-                transform: scale(1.2);
+                transform: scale(1.1); /* чуть уменьшили, чтобы не упиралось */
                 aspect-ratio: 16 / 10;
             }
             .manifesto-quote {
@@ -111,9 +112,13 @@
         @media (max-width: 600px) {
             .about-hero {
                 padding-top: 1.5rem;
+                padding-bottom: 3rem;
+            }
+            .about-hero-image {
+                margin-bottom: 1rem;
             }
             .about-hero-image img {
-                transform: scale(1.1);
+                transform: scale(1.05);
             }
             .manifesto-quote {
                 font-size: 3.5rem;
