@@ -19,14 +19,110 @@
     <title>Живая Летопись | Living Chronicle</title>
     <link rel="icon" type="image/png" href="assets/logo.png">
     <link rel="stylesheet" href="style12.css">
+    <style>
+        /* Логотип в шапке */
+        .logo img {
+            height: 90px;
+            width: auto;
+            display: block;
+        }
+        /* Главный экран */
+        .home-hero {
+            min-height: auto;
+            align-items: center;
+            padding-top: 1rem;
+            padding-bottom: 5rem;
+        }
+        /* Эмоциональный баннер */
+        .emotional-banner {
+            padding: 8rem 0;
+            text-align: center;
+        }
+        .emotional-banner h2 {
+            font-family: var(--font-heading);
+            color: var(--color-white);
+            font-size: 2.5rem;
+            line-height: 1.3;
+            max-width: 800px;
+            margin: 0 auto;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+        /* CTA заголовок */
+        .cta-heading {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        /* Подвал */
+        .site-footer-custom {
+            background-color: var(--color-primary);
+            color: rgba(255,255,255,0.7);
+            padding: var(--spacing-lg) 0;
+        }
+        .footer-grid-custom {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+        .footer-logo-img {
+            height: 70px;
+            width: auto;
+            display: block;
+        }
+
+        /* Адаптив для главной */
+        @media (max-width: 900px) {
+            .home-hero {
+                padding-top: 1.5rem;
+                padding-bottom: 2.5rem;
+            }
+            .emotional-banner {
+                padding: 4rem 0;
+            }
+            .emotional-banner h2 {
+                font-size: 1.8rem;
+            }
+            .cta-heading {
+                font-size: 1.9rem;
+            }
+            .footer-grid-custom {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+            .logo img {
+                height: 56px;
+            }
+            .footer-logo-img {
+                height: 50px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .emotional-banner {
+                padding: 3rem 0;
+            }
+            .emotional-banner h2 {
+                font-size: 1.4rem;
+            }
+            .emotional-banner h2 br {
+                display: none;
+            }
+            .cta-heading {
+                font-size: 1.6rem;
+            }
+            .site-footer-custom {
+                padding: 2.5rem 0;
+            }
+        }
+    </style>
 </head>
 <body>
 
     <!-- ШАПКА -->
     <header class="header">
         <div class="container header-inner">
-            <a href="index.html" class="logo" style="display: flex; align-items: center; gap: 10px; margin-left: -25px;">
-                <img src="assets/logo.png" alt="Логотип" style="height: 90px; width: auto; display: block;">
+            <a href="index.html" class="logo">
+                <img src="assets/logo.png" alt="Логотип">
                 <div style="display: flex; flex-direction: column; line-height: 1.1;">
                     <span style="font-size: 1.4rem; font-weight: bold;">Живая Летопись</span>
                     <span style="font-family: var(--font-body); font-size: 0.8rem; color: var(--color-text-light); letter-spacing: 1px; text-transform: uppercase;">Living Chronicle</span>
@@ -46,7 +142,7 @@
     </header>
 
     <!-- ГЛАВНЫЙ ЭКРАН -->
-    <section class="container hero" style="min-height: auto; align-items: center; padding-top: 1rem; padding-bottom: 5rem;">
+    <section class="container hero home-hero">
         <div class="hero-content">
             <div class="tag">Приватность без компромиссов</div>
             <h1>
@@ -62,15 +158,10 @@
             </div>
         </div>
         
-        <div class="hero-image" style="margin-top: 3rem; display: flex; justify-content: flex-end;">
+        <div class="hero-image">
             <img src="assets/hero-image.jpeg" 
-                 alt="Старые фотографии и ручка на столе" 
-                 style="width: 100%; 
-                        max-width: 480px; 
-                        height: auto; 
-                        border-radius: 12px; 
-                        box-shadow: var(--shadow-lg); 
-                        object-fit: cover;">
+                 alt="Старые фотографии и ручка на столе"
+                 style="max-width: 480px;">
         </div>
     </section>
 
@@ -103,9 +194,9 @@
 
      <!-- ЭМОЦИОНАЛЬНЫЙ МОСТИК (ФОТО-БАННЕР) -->
     <section style="padding: 0; margin: 0; position: relative;">
-        <div style="background-image: linear-gradient(rgba(26, 42, 64, 0.7), rgba(26, 42, 64, 0.8)), url('assets/hands-album.jpeg'); background-size: cover; background-position: center 30%; padding: 8rem 0; text-align: center;">
+        <div class="emotional-banner" style="background-image: linear-gradient(rgba(26, 42, 64, 0.7), rgba(26, 42, 64, 0.8)), url('assets/hands-album.jpeg'); background-size: cover; background-position: center 30%;">
             <div class="container">
-                <h2 style="font-family: var(--font-heading); color: var(--color-white); font-size: 2.5rem; line-height: 1.3; max-width: 800px; margin: 0 auto; text-shadow: 0 2px 10px rgba(0,0,0,0.3);">
+                <h2>
                     Вы храните фотографии. <br> 
                     <span style="color: var(--color-accent);">Мы сохраняем истории, которые за ними стоят.</span>
                 </h2>
@@ -143,7 +234,7 @@
     <!-- ФИНАЛЬНЫЙ ПРИЗЫВ К ДЕЙСТВИЮ (CTA) -->
     <section class="section" style="background-color: var(--color-white); text-align: center; border-top: 1px solid rgba(26, 42, 64, 0.05);">
         <div class="container">
-            <h2 style="font-size: 2.5rem; margin-bottom: 1rem;">Готовы начать первую главу?</h2>
+            <h2 class="cta-heading">Готовы начать первую главу?</h2>
             <p style="color: var(--color-text-light); margin-bottom: 2rem; max-width: 600px; margin-left: auto; margin-right: auto;">
                 Регистрация занимает меньше минуты. Попробуйте бесплатно, чтобы понять, как ваша история может зазвучать по-новому.
             </p>
@@ -152,11 +243,11 @@
     </section>
 
     <!-- ПОДВАЛ -->
-    <footer style="background-color: var(--color-primary); color: rgba(255,255,255,0.7); padding: var(--spacing-lg) 0;">
-        <div class="container" style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 2rem;">
+    <footer class="site-footer-custom">
+        <div class="container footer-grid-custom">
             <div>
-                <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 1rem; margin-left: -20px;">
-                    <img src="assets/logo.png" alt="Логотип" style="height: 70px; width: auto; display: block;">
+                <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 1rem;">
+                    <img src="assets/logo.png" alt="Логотип" class="footer-logo-img">
                     <div style="display: flex; flex-direction: column; line-height: 1.1;">
                         <h4 style="color: var(--color-white); margin: 0; font-size: 1.2rem;">Живая Летопись</h4>
                         <span style="font-size: 0.75rem; color: rgba(255,255,255,0.5); letter-spacing: 1px; text-transform: uppercase;">Living Chronicle</span>
