@@ -1,3 +1,16 @@
+Причина в общем файле `style12.css`. Там есть правило:
+
+```css
+.hero-image img:hover { transform: scale(1.02); }
+```
+
+А на странице `about.html` у этой же картинки в обычном состоянии стоит `transform: scale(1.6)` (на мобильных `1.1`/`1.05`). При наведении мыши правило из `style12.css` перебивает масштаб на `1.02`, поэтому фотография резко уменьшается и «прыгает».
+
+Чтобы убрать этот эффект только для фото на странице «О продукте», нужно зафиксировать `transform` и отключить `transition` для `:hover` у `.about-hero-image img`.
+
+Ниже — полный обновлённый `about.html` (с учётом отступа до синего блока и без прыжка при наведении):
+
+```html
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -26,14 +39,14 @@
             display: block;
         }
 
-               /* Главный экран страницы */
+        /* Главный экран страницы */
         .about-hero {
             min-height: 60vh;
             grid-template-columns: 1fr 1.5fr;
             gap: 2rem;
             align-items: start;
             padding-top: 4rem;
-            padding-bottom: 6rem; /* увеличили отступ до синего блока */
+            padding-bottom: 6rem; /* зазор до синего блока манифеста */
         }
         .about-hero-image {
             display: flex;
@@ -41,7 +54,7 @@
             overflow: hidden;
             border-radius: 12px;
             box-shadow: 0 25px 50px rgba(26, 42, 64, 0.2);
-            margin-bottom: 1rem; /* фото визуально выше */
+            margin-bottom: 1rem;
         }
         .about-hero-image img {
             width: 100%;
@@ -51,6 +64,13 @@
             transform: scale(1.6);
             transform-origin: 75% center;
             border-radius: 12px;
+            transition: none; /* убираем плавный переход при наведении */
+        }
+        /* Фиксируем масштаб при наведении, чтобы фото не уменьшалось из-за .hero-image img:hover в style12.css */
+        .hero-image.about-hero-image img:hover,
+        .hero-image.about-hero-image img:focus {
+            transform: scale(1.6);
+            transition: none;
         }
 
         /* Манифест */
@@ -83,11 +103,12 @@
             width: auto;
             display: block;
         }
+
         @media (max-width: 900px) {
             .about-hero {
                 grid-template-columns: 1fr;
                 padding-top: 2rem;
-                padding-bottom: 4rem; /* зазор до синего фона */
+                padding-bottom: 4rem;
                 gap: 1.25rem;
                 text-align: center;
                 min-height: auto;
@@ -97,8 +118,12 @@
                 margin-bottom: 1.5rem;
             }
             .about-hero-image img {
-                transform: scale(1.1); /* чуть уменьшили, чтобы не упиралось */
+                transform: scale(1.1);
                 aspect-ratio: 16 / 10;
+            }
+            .hero-image.about-hero-image img:hover,
+            .hero-image.about-hero-image img:focus {
+                transform: scale(1.1);
             }
             .manifesto-quote {
                 top: -30px;
@@ -118,6 +143,10 @@
                 margin-bottom: 1rem;
             }
             .about-hero-image img {
+                transform: scale(1.05);
+            }
+            .hero-image.about-hero-image img:hover,
+            .hero-image.about-hero-image img:focus {
                 transform: scale(1.05);
             }
             .manifesto-quote {
@@ -344,3 +373,4 @@
 
 </body>
 </html>
+```
