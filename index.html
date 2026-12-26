@@ -33,6 +33,20 @@
             padding-top: 1rem;
             padding-bottom: 5rem;
         }
+
+        /* Делаем главное фото неактивным: без увеличения, выделения и всплывающих кнопок браузера */
+        .home-hero .hero-image img {
+            transform: none !important;
+            transition: none !important;
+            pointer-events: none;
+            user-select: none;
+            -webkit-user-drag: none;
+        }
+        .home-hero .hero-image img:hover,
+        .home-hero .hero-image img:focus {
+            transform: none !important;
+        }
+
         /* Эмоциональный баннер */
         .emotional-banner {
             padding: 8rem 0;
@@ -161,7 +175,8 @@
         <div class="hero-image">
             <img src="assets/hero-image.jpeg" 
                  alt="Старые фотографии и ручка на столе"
-                 style="max-width: 480px;">
+                 draggable="false"
+                 style="max-width: 480px; pointer-events: none; user-select: none; -webkit-user-drag: none;">
         </div>
     </section>
 
