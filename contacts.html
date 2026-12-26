@@ -20,6 +20,29 @@
     <link rel="icon" type="image/png" href="assets/logo.png">
     <link rel="stylesheet" href="style12.css">
     <style>
+        .logo-img {
+            height: 90px;
+            width: auto;
+            display: block;
+        }
+
+        /* Заголовок страницы */
+        .contacts-hero {
+            text-align: center;
+            padding: clamp(2.5rem, 6vw, 5rem) 0 clamp(1.5rem, 4vw, 2rem);
+        }
+        .contacts-hero h1 {
+            font-size: clamp(2rem, 7vw, 3.5rem);
+            line-height: 1.15;
+            margin-bottom: 1rem;
+        }
+        .contacts-hero p {
+            font-size: clamp(1rem, 2.5vw, 1.2rem);
+            color: var(--color-text-light);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
         /* Стили для страницы контактов */
         .contact-grid {
             display: grid;
@@ -41,6 +64,11 @@
             justify-content: space-between;
             position: relative;
         }
+        .contact-form h3,
+        .survey-card h3 {
+            font-size: clamp(1.4rem, 4vw, 1.8rem);
+            margin-bottom: 1.2rem;
+        }
         .form-group {
             margin-bottom: 1.5rem;
         }
@@ -60,6 +88,7 @@
             font-size: 1rem;
             background-color: var(--color-bg);
             transition: border-color 0.3s ease;
+            box-sizing: border-box;
         }
         .form-control:focus {
             outline: none;
@@ -85,7 +114,7 @@
         }
         .survey-option {
             display: flex;
-            align-items: center;
+            align-items: flex-start;
             gap: 10px;
             margin-bottom: 0.9rem;
             cursor: pointer;
@@ -101,11 +130,22 @@
             width: 18px;
             height: 18px;
             cursor: pointer;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+        .survey-option label {
+            font-size: 0.95rem;
+            cursor: pointer;
+            word-break: break-word;
         }
 
         /* Быстрые контакты в ряд */
         .quick-contacts-section {
             margin-top: 3rem;
+        }
+        .quick-contacts-section h2 {
+            font-size: clamp(1.5rem, 4vw, 2rem);
+            margin-bottom: 1.5rem;
         }
         .quick-contacts {
             display: grid;
@@ -122,11 +162,20 @@
             border: 1px solid rgba(26, 42, 64, 0.1);
             box-shadow: var(--shadow-sm);
             transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+            text-decoration: none;
         }
         .contact-link:hover {
             transform: translateY(-4px);
             box-shadow: var(--shadow-md);
             border-color: var(--color-accent);
+        }
+        .contact-link > div:last-child {
+            min-width: 0;
+        }
+        .contact-link .contact-sub {
+            font-size: 0.9rem;
+            color: var(--color-text-light);
+            overflow-wrap: anywhere;
         }
         .contact-icon-wrap {
             width: 48px;
@@ -141,9 +190,19 @@
 
         /* FAQ */
         .faq-section {
-            margin-top: 5rem;
+            margin-top: clamp(3rem, 7vw, 5rem);
             background-color: var(--color-white);
-            padding: 4rem 0;
+            padding: clamp(2.5rem, 6vw, 4rem) 0;
+        }
+        .faq-section h2 {
+            text-align: center;
+            font-size: clamp(1.75rem, 5vw, 2.5rem);
+            margin-bottom: 1rem;
+        }
+        .faq-section > .container > p {
+            text-align: center;
+            color: var(--color-text-light);
+            margin-bottom: 2rem;
         }
         .faq-grid {
             display: grid;
@@ -227,10 +286,67 @@
             cursor: wait;
         }
 
+        /* Подвал */
+        .site-footer-custom {
+            background-color: var(--color-primary);
+            color: rgba(255,255,255,0.7);
+            padding: var(--spacing-lg) 0;
+        }
+        .footer-grid-custom {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+        .footer-logo-img {
+            height: 70px;
+            width: auto;
+            display: block;
+        }
+
         @media (max-width: 900px) {
             .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
             .quick-contacts { grid-template-columns: 1fr; }
             .faq-grid { grid-template-columns: 1fr; }
+            .logo-img { height: 56px; }
+            .footer-logo-img { height: 50px; }
+            .footer-grid-custom { flex-direction: column; gap: 1.5rem; }
+        }
+
+        @media (max-width: 600px) {
+            .contact-form,
+            .survey-card {
+                padding: 1.5rem;
+                border-radius: 12px;
+            }
+            .contact-link {
+                padding: 1.1rem;
+                gap: 12px;
+            }
+            .contact-icon-wrap {
+                width: 42px;
+                height: 42px;
+            }
+            .faq-item {
+                padding: 1.25rem;
+            }
+            .success-overlay {
+                padding: 1.5rem;
+            }
+            .success-icon {
+                width: 60px;
+                height: 60px;
+            }
+            .success-icon svg {
+                width: 30px;
+                height: 30px;
+            }
+            .success-overlay h3 {
+                font-size: 1.35rem;
+            }
+            .site-footer-custom {
+                padding: 2.5rem 0;
+            }
         }
     </style>
 </head>
@@ -239,8 +355,8 @@
     <!-- ШАПКА -->
     <header class="header">
         <div class="container header-inner">
-            <a href="index.html" class="logo" style="display: flex; align-items: center; gap: 10px; margin-left: -25px;">
-                <img src="assets/logo.png" alt="Логотип" style="height: 90px; width: auto; display: block;">
+            <a href="index.html" class="logo">
+                <img src="assets/logo.png" alt="Логотип" class="logo-img">
                 <div style="display: flex; flex-direction: column; line-height: 1.1;">
                     <span style="font-size: 1.4rem; font-weight: bold;">Живая Летопись</span>
                     <span style="font-family: var(--font-body); font-size: 0.8rem; color: var(--color-text-light); letter-spacing: 1px; text-transform: uppercase;">Living Chronicle</span>
@@ -260,10 +376,10 @@
     </header>
 
     <!-- ЗАГОЛОВОК -->
-    <section class="container" style="text-align: center; padding: 5rem 0 2rem;">
+    <section class="container contacts-hero">
         <div class="tag">Обратная связь</div>
-        <h1 style="font-size: 3.5rem; margin-bottom: 1rem;">Мы всегда на связи</h1>
-        <p style="font-size: 1.2rem; color: var(--color-text-light); max-width: 700px; margin: 0 auto;">
+        <h1>Мы всегда на связи</h1>
+        <p>
             Остались вопросы о продукте, тарифах или этике ИИ? Напишите нам, и мы обязательно ответим.
         </p>
     </section>
@@ -275,7 +391,7 @@
             <!-- ЛЕВАЯ КОЛОНКА: ФОРМА -->
             <div class="contact-form" id="contactFormCard">
                 <div>
-                    <h3 style="font-size: 1.8rem; margin-bottom: 1.5rem;">Задайте вопрос</h3>
+                    <h3>Задайте вопрос</h3>
                     <form id="contactForm" action="#" method="POST" novalidate>
                         <div class="form-group">
                             <label for="name">Ваше имя</label>
@@ -310,24 +426,24 @@
             <div class="survey-card" id="surveyCard">
                 <div>
                     <div class="tag" style="margin-bottom: 1rem;">Мини-опрос</div>
-                    <h3 style="font-size: 1.8rem; margin-bottom: 0.8rem;">Помогите нам стать лучше</h3>
+                    <h3>Помогите нам стать лучше</h3>
                     <p style="color: var(--color-text-light); font-size: 0.95rem; margin-bottom: 1.8rem;">Что для вас важнее всего в сохранении истории семьи?</p>
                     
                     <div class="survey-option">
                         <input type="radio" id="q1" name="survey" value="photos" data-answer="Собрать все фотографии в одном месте" checked>
-                        <label for="q1" style="font-size: 0.95rem; cursor: pointer;">Собрать все фотографии в одном месте</label>
+                        <label for="q1">Собрать все фотографии в одном месте</label>
                     </div>
                     <div class="survey-option">
                         <input type="radio" id="q2" name="survey" value="audio" data-answer="Записать голосовые воспоминания родных">
-                        <label for="q2" style="font-size: 0.95rem; cursor: pointer;">Записать голосовые воспоминания родных</label>
+                        <label for="q2">Записать голосовые воспоминания родных</label>
                     </div>
                     <div class="survey-option">
                         <input type="radio" id="q3" name="survey" value="tree" data-answer="Создать красивое генеалогическое дерево">
-                        <label for="q3" style="font-size: 0.95rem; cursor: pointer;">Создать красивое генеалогическое дерево</label>
+                        <label for="q3">Создать красивое генеалогическое дерево</label>
                     </div>
                     <div class="survey-option">
                         <input type="radio" id="q4" name="survey" value="book" data-answer="Напечатать роскошную книгу памяти">
-                        <label for="q4" style="font-size: 0.95rem; cursor: pointer;">Напечатать роскошную книгу памяти</label>
+                        <label for="q4">Напечатать роскошную книгу памяти</label>
                     </div>
                 </div>
 
@@ -351,7 +467,7 @@
 
     <!-- БЫСТРЫЕ КОНТАКТЫ (3 КАРТОЧКИ В РЯД) -->
     <section class="container quick-contacts-section">
-        <h2 style="font-size: 2rem; margin-bottom: 1.5rem;">Другие способы связи</h2>
+        <h2>Другие способы связи</h2>
         <div class="quick-contacts">
             
             <!-- Telegram -->
@@ -361,7 +477,7 @@
                 </div>
                 <div>
                     <div style="font-weight: 600; color: var(--color-primary); font-size: 1.05rem;">Telegram</div>
-                    <div style="font-size: 0.9rem; color: var(--color-text-light);">@living_chronicle</div>
+                    <div class="contact-sub">@living_chronicle</div>
                 </div>
             </a>
 
@@ -372,7 +488,7 @@
                 </div>
                 <div>
                     <div style="font-weight: 600; color: var(--color-primary); font-size: 1.05rem;">ВКонтакте</div>
-                    <div style="font-size: 0.9rem; color: var(--color-text-light);">vk.com/living_chronicle</div>
+                    <div class="contact-sub">vk.com/living_chronicle</div>
                 </div>
             </a>
 
@@ -383,7 +499,7 @@
                 </div>
                 <div>
                     <div style="font-weight: 600; color: var(--color-primary); font-size: 1.05rem;">Email</div>
-                    <div style="font-size: 0.9rem; color: var(--color-text-light);">hello@living-chronicle.ru</div>
+                    <div class="contact-sub">hello@living-chronicle.ru</div>
                 </div>
             </a>
 
@@ -393,8 +509,8 @@
     <!-- FAQ (ЧАСТО ЗАДАВАЕМЫЕ ВОПРОСЫ) -->
     <section class="faq-section">
         <div class="container">
-            <h2 style="text-align: center; font-size: 2.5rem; margin-bottom: 1rem;">Частые вопросы</h2>
-            <p style="text-align: center; color: var(--color-text-light); margin-bottom: 2rem;">Ответы на вопросы, которые нас чаще всего спрашивают.</p>
+            <h2>Частые вопросы</h2>
+            <p>Ответы на вопросы, которые нас чаще всего спрашивают.</p>
             
             <div class="faq-grid">
                 <div class="faq-item">
@@ -418,11 +534,11 @@
     </section>
 
     <!-- ПОДВАЛ -->
-    <footer style="background-color: var(--color-primary); color: rgba(255,255,255,0.7); padding: var(--spacing-lg) 0;">
-        <div class="container" style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 2rem;">
+    <footer class="site-footer-custom">
+        <div class="container footer-grid-custom">
             <div>
-                <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 1rem; margin-left: -20px;">
-                    <img src="assets/logo.png" alt="Логотип" style="height: 70px; width: auto; display: block;">
+                <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 1rem;">
+                    <img src="assets/logo.png" alt="Логотип" class="footer-logo-img">
                     <div style="display: flex; flex-direction: column; line-height: 1.1;">
                         <h4 style="color: var(--color-white); margin: 0; font-size: 1.2rem;">Живая Летопись</h4>
                         <span style="font-size: 0.75rem; color: rgba(255,255,255,0.5); letter-spacing: 1px; text-transform: uppercase;">Living Chronicle</span>
@@ -466,13 +582,11 @@
             form.addEventListener('submit', function(e) {
                 e.preventDefault();
 
-                // Простейшая проверка (необязательно, можно убрать)
                 const name = form.querySelector('#name').value.trim();
                 const contact = form.querySelector('#email').value.trim();
                 const message = form.querySelector('#message').value.trim();
 
                 if (!name || !contact || !message) {
-                    // Подсветим незаполненные поля
                     form.querySelectorAll('.form-control').forEach(el => {
                         if (!el.value.trim()) {
                             el.style.borderColor = '#e53935';
@@ -483,20 +597,17 @@
                     return;
                 }
 
-                // Имитация отправки: блокируем кнопку на 0.8 секунды
                 submitBtn.disabled = true;
                 const originalText = submitBtn.textContent;
                 submitBtn.textContent = 'Отправляем...';
 
                 setTimeout(() => {
-                    // Показываем оверлей об успехе
                     successOverlay.classList.add('visible');
                     submitBtn.disabled = false;
                     submitBtn.textContent = originalText;
                 }, 800);
             });
 
-            // Сброс формы и скрытие оверлея
             resetBtn.addEventListener('click', function() {
                 form.reset();
                 form.querySelectorAll('.form-control').forEach(el => {
@@ -514,9 +625,6 @@
 
             submitBtn.addEventListener('click', function() {
                 const selectedOption = document.querySelector('input[name="survey"]:checked');
-
-                // Берём технический код и русский текст из data-атрибутов
-                const surveyValue = selectedOption ? selectedOption.value : 'not_selected';
                 const surveyLabel = selectedOption ? selectedOption.dataset.answer : 'не выбран';
 
                 submitBtn.disabled = true;
@@ -524,18 +632,13 @@
                 submitBtn.textContent = 'Отправляем...';
 
                 setTimeout(() => {
-                    // Отправляем цель в Яндекс.Метрику.
-                    // Идентификатор счётчика — 115745795.
-                    // Идентификатор цели — survey_submit.
-                    // Передаём и код ответа, и его русское название.
                     try {
                         if (typeof ym === 'function') {
                             ym(115745795, 'reachGoal', 'survey_submit', {
-                            survey_answer_text: surveyLabel
-                    });
+                                survey_answer_text: surveyLabel
+                            });
                         }
                     } catch (err) {
-                        // Метрика могла не загрузиться (например, заблокирована) — не мешаем работе интерфейса
                         console.warn('Yandex.Metrika reachGoal error:', err);
                     }
 
