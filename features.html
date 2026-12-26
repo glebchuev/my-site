@@ -123,12 +123,22 @@
             min-height: 400px;
             height: auto;
             padding-bottom: 1rem;
+            text-align: left !important;
         }
         .timeline-month {
-            margin-left: 8px;
-            padding-left: 2rem;
+            margin-left: 0;
+            padding-left: 1.5rem;
             border-left: 2px solid rgba(26, 42, 64, 0.3);
             padding-bottom: 1rem;
+            text-align: left !important;
+        }
+        .timeline-month-title {
+            font-weight: 600;
+            color: var(--color-accent);
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+            margin-top: -5px;
+            text-align: left !important;
         }
         .timeline-card {
             background: white;
@@ -137,17 +147,49 @@
             box-shadow: var(--shadow-sm);
             margin-bottom: 1rem;
             border-left: 3px solid var(--color-accent);
+            text-align: left !important;
         }
         .timeline-card-top {
             display: flex;
             justify-content: space-between;
             align-items: flex-start;
             margin-bottom: 0.8rem;
+            text-align: left !important;
+            gap: 8px;
+        }
+        .timeline-card-title {
+            font-weight: 600;
+            color: var(--color-primary);
+            font-size: 1rem;
+            text-align: left !important;
+        }
+        .timeline-card-desc {
+            font-size: 0.85rem;
+            color: var(--color-text-light);
+            line-height: 1.4;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            margin-bottom: 1rem;
+            text-align: left !important;
         }
 
-        /* Дерево и видео */
+        /* Дерево: показываем фото целиком без обрезки */
         .tree-box {
-            height: 600px;
+            height: auto;
+            min-height: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #FCFAF5;
+        }
+        .visual-box.tree-box img {
+            position: static;
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+            display: block;
         }
 
         /* Видео-блок с кнопкой Play */
@@ -268,7 +310,8 @@
                 min-height: 240px;
             }
             .tree-box {
-                height: 380px !important;
+                height: auto !important;
+                min-height: 0 !important;
             }
             .video-box {
                 height: 260px;
@@ -276,17 +319,25 @@
             }
             .timeline-mockup {
                 padding: 1rem !important;
+                text-align: left !important;
             }
             .timeline-month {
                 padding-left: 1rem !important;
-                margin-left: 4px !important;
+                margin-left: 0 !important;
+                text-align: left !important;
+            }
+            .timeline-month-title,
+            .timeline-card,
+            .timeline-card-top,
+            .timeline-card-title,
+            .timeline-card-desc {
+                text-align: left !important;
             }
             .timeline-card {
                 padding: 0.9rem !important;
             }
             .timeline-card-top {
                 flex-wrap: wrap;
-                gap: 0.5rem;
             }
 
             .cta-heading {
@@ -330,7 +381,8 @@
                 font-size: 0.95rem;
             }
             .tree-box {
-                height: 280px !important;
+                height: auto !important;
+                min-height: 0 !important;
             }
             .video-box {
                 height: 220px;
@@ -435,19 +487,19 @@
                         <!-- ================= 2000 ГОД ================= -->
                         <div style="position: relative; margin-bottom: 2rem;">
                             <!-- Заголовок года -->
-                            <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 1.5rem;">
+                            <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 1.5rem; text-align: left;">
                                 <div style="width: 18px; height: 18px; background-color: var(--color-primary); border-radius: 50%; z-index: 2; box-shadow: 0 0 0 4px #FCFAF5; flex-shrink: 0;"></div>
-                                <div style="font-family: var(--font-heading); font-size: 1.8rem; font-weight: bold; color: var(--color-primary);">2000 год</div>
+                                <div style="font-family: var(--font-heading); font-size: 1.8rem; font-weight: bold; color: var(--color-primary); text-align: left;">2000 год</div>
                             </div>
                             
                             <!-- --- МАРТ --- -->
                             <div class="timeline-month">
-                                <div style="font-weight: 600; color: var(--color-accent); margin-bottom: 1rem; font-size: 1.1rem; margin-top: -5px;">Март</div>
+                                <div class="timeline-month-title">Март</div>
                                 
                                 <!-- История 1 -->
                                 <div class="timeline-card">
                                     <div class="timeline-card-top">
-                                        <div style="font-weight: 600; color: var(--color-primary); font-size: 1rem;">Переезд в новую квартиру</div>
+                                        <div class="timeline-card-title">Переезд в новую квартиру</div>
                                         <div style="display: flex; gap: 8px; align-items: center;">
                                             <div style="display: flex; align-items: center; gap: 4px; font-size: 0.75rem; font-weight: 600; background-color: #F0F0F0; color: #555; padding: 3px 8px; border-radius: 12px;">
                                                 <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg> 12
@@ -457,7 +509,7 @@
                                             </div>
                                         </div>
                                     </div>
-                                    <div style="font-size: 0.85rem; color: var(--color-text-light); line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-bottom: 1rem;">
+                                    <div class="timeline-card-desc">
                                         Наконец-то получили ключи! Весь март разбирали коробки. Анна впервые увидела свою новую комнату...
                                     </div>
                                     <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
@@ -475,14 +527,14 @@
                                 <!-- История 2 -->
                                 <div class="timeline-card">
                                     <div class="timeline-card-top">
-                                        <div style="font-weight: 600; color: var(--color-primary); font-size: 1rem;">День рождения Анны</div>
+                                        <div class="timeline-card-title">День рождения Анны</div>
                                         <div style="display: flex; gap: 8px; align-items: center;">
                                             <div style="display: flex; align-items: center; gap: 4px; font-size: 0.75rem; font-weight: 600; background-color: #F0F0F0; color: #555; padding: 3px 8px; border-radius: 12px;">
                                                 <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg> 5
                                             </div>
                                         </div>
                                     </div>
-                                    <div style="font-size: 0.85rem; color: var(--color-text-light); line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-bottom: 1rem;">
+                                    <div class="timeline-card-desc">
                                         Исполнилось 5 лет. Испекли огромный торт с клубникой. Анна загадала желание...
                                     </div>
                                     <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
@@ -500,9 +552,9 @@
 
                         <!-- ================= 2001 ГОД ================= -->
                         <div style="position: relative;">
-                            <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 1.5rem;">
+                            <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 1.5rem; text-align: left;">
                                 <div style="width: 18px; height: 18px; background-color: var(--color-primary); border-radius: 50%; z-index: 2; box-shadow: 0 0 0 4px #FCFAF5; flex-shrink: 0;"></div>
-                                <div style="font-family: var(--font-heading); font-size: 1.8rem; font-weight: bold; color: var(--color-primary);">2001 год</div>
+                                <div style="font-family: var(--font-heading); font-size: 1.8rem; font-weight: bold; color: var(--color-primary); text-align: left;">2001 год</div>
                             </div>
                         </div>
                     </div>
@@ -517,7 +569,7 @@
         <div class="feature-row">
             <div class="feature-image">
                 
-                <!-- КАРТИНКА ДЕРЕВА -->
+                <!-- КАРТИНКА ДЕРЕВА (без обрезки сверху) -->
                 <div class="visual-box tree-box" style="background-color: #FCFAF5; position: relative; overflow: hidden; border-radius: 16px; box-shadow: var(--shadow-md);">
                     <img src="assets/family-tree1.jpeg" 
                          alt="Семейное дерево">
