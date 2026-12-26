@@ -1,5 +1,5 @@
 :root {
-  /* œ‡ÎËÚ‡ */
+  /* –ü–∞–ª–∏—Ç—Ä–∞ */
   --color-bg: #F8F5EF;
   --color-primary: #1A2A40;
   --color-success: #5D7A52;
@@ -10,24 +10,27 @@
   --color-text-light: #6C7078;
   --color-white: #FFFFFF;
 
-  /* ÿËÙÚ˚ */
+  /* –®—Ä–∏—Ñ—Ç—ã */
   --font-heading: 'Georgia', 'Times New Roman', serif;
   --font-body: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 
-  /* ŒÚÒÚÛÔ˚ */
+  /* –û—Ç—Å—Ç—É–ø—ã */
   --spacing-sm: 1rem;
   --spacing-md: 2rem;
   --spacing-lg: 4rem;
   --spacing-xl: 6rem;
 
-  /* “ÂÌË */
+  /* –¢–µ–Ω–∏ */
   --shadow-sm: 0 4px 12px rgba(26, 42, 64, 0.05);
   --shadow-md: 0 8px 24px rgba(26, 42, 64, 0.08);
   --shadow-lg: 0 20px 40px rgba(26, 42, 64, 0.15);
 }
 
-/* ¡‡ÁÓ‚˚È Ò·ÓÒ */
+/* –ë–∞–∑–æ–≤—ã–π —Å–±—Ä–æ—Å */
 * { margin: 0; padding: 0; box-sizing: border-box; }
+html, body {
+  overflow-x: hidden;
+}
 body {
   font-family: var(--font-body);
   background-color: var(--color-bg);
@@ -35,7 +38,7 @@ body {
   line-height: 1.6;
 }
 
-/* ≈ƒ»Õ€≈ —“»À» ƒÀﬂ ¬—≈’ «¿√ŒÀŒ¬ Œ¬ */
+/* –ï–î–ò–ù–´–ï –°–¢–ò–õ–ò –î–õ–Ø –í–°–ï–• –ó–ê–ì–û–õ–û–í–ö–û–í */
 h1, h2, h3, h4 {
   font-family: var(--font-heading);
   color: var(--color-primary);
@@ -43,9 +46,13 @@ h1, h2, h3, h4 {
 }
 a { text-decoration: none; color: inherit; transition: 0.2s; }
 
-.container { max-width: 1200px; margin: 0 auto; padding: 0 var(--spacing-md); }
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--spacing-md);
+}
 
-/*  ÌÓÔÍË */
+/* –ö–Ω–æ–ø–∫–∏ */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -59,6 +66,7 @@ a { text-decoration: none; color: inherit; transition: 0.2s; }
   transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
   border: none;
   text-decoration: none;
+  text-align: center;
 }
 .btn-primary { background-color: var(--color-primary); color: var(--color-white); box-shadow: 0 4px 12px rgba(26, 42, 64, 0.15); }
 .btn-primary:hover { background-color: #2A3D56; transform: translateY(-3px); box-shadow: 0 8px 20px rgba(26, 42, 64, 0.25); }
@@ -67,7 +75,7 @@ a { text-decoration: none; color: inherit; transition: 0.2s; }
 .btn-outline { background: transparent; color: var(--color-primary); border: 2px solid var(--color-primary); }
 .btn-outline:hover { background: var(--color-primary); color: var(--color-white); transform: translateY(-2px); box-shadow: 0 4px 12px rgba(26, 42, 64, 0.15); }
 
-/* ÿ‡ÔÍ‡ */
+/* –®–∞–ø–∫–∞ */
 .header {
   padding: 1.5rem 0;
   background-color: rgba(248, 245, 239, 0.95);
@@ -77,13 +85,28 @@ a { text-decoration: none; color: inherit; transition: 0.2s; }
   z-index: 100;
   border-bottom: 1px solid rgba(26, 42, 64, 0.08);
 }
-.header-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
-.logo { display: flex; align-items: center; gap: 15px; font-family: var(--font-heading); font-weight: bold; font-size: 1.3rem; color: var(--color-primary); flex-shrink: 0; }
+.header-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  font-family: var(--font-heading);
+  font-weight: bold;
+  font-size: 1.3rem;
+  color: var(--color-primary);
+  flex-shrink: 0;
+}
 .nav-links { display: flex; gap: 2rem; }
 .nav-links a { font-weight: 500; font-size: 0.95rem; color: var(--color-primary); }
 .nav-links a:hover { color: var(--color-accent); }
 
-/* √Î‡‚Ì˚È ˝Í‡Ì (Hero) */
+/* –ì–ª–∞–≤–Ω—ã–π —ç–∫—Ä–∞–Ω (Hero) */
 .hero {
   padding: var(--spacing-lg) 0;
   display: grid;
@@ -118,7 +141,7 @@ a { text-decoration: none; color: inherit; transition: 0.2s; }
 }
 .hero-image img:hover { transform: scale(1.02); }
 
-/* “Â„Ë */
+/* –¢–µ–≥–∏ */
 .tag {
   display: inline-block;
   background-color: var(--color-success-bg);
@@ -130,12 +153,18 @@ a { text-decoration: none; color: inherit; transition: 0.2s; }
   margin-bottom: 1.5rem;
 }
 
-/* —ÂÍˆËË */
+/* –°–µ–∫—Ü–∏–∏ */
 .section { padding: var(--spacing-xl) 0; }
 .section-title { font-size: 2.5rem; margin-bottom: var(--spacing-sm); text-align: center; }
-.section-subtitle { text-align: center; color: var(--color-text-light); max-width: 600px; margin: 0 auto var(--spacing-lg); font-size: 1.1rem; }
+.section-subtitle {
+  text-align: center;
+  color: var(--color-text-light);
+  max-width: 600px;
+  margin: 0 auto var(--spacing-lg);
+  font-size: 1.1rem;
+}
 
-/* --- —“»À» ƒÀﬂ √À¿¬ÕŒ… —“–¿Õ»÷€ (4 –¿«ƒ≈À¿) --- */
+/* --- –°–¢–ò–õ–ò –î–õ–Ø –ì–õ–ê–í–ù–û–ô –°–¢–†–ê–ù–ò–¶–´ (4 –†–ê–ó–î–ï–õ–ê) --- */
 .cards-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
@@ -156,10 +185,9 @@ a { text-decoration: none; color: inherit; transition: 0.2s; }
 }
 .card h3 { margin-bottom: 1rem; font-size: 1.4rem; }
 
+/* --- –°–¢–ò–õ–ò –î–õ–Ø –°–¢–†–ê–ù–ò–¶–´ "–û –ü–†–û–î–£–ö–¢–ï" --- */
 
-/* --- —“»À» ƒÀﬂ —“–¿Õ»÷€ "Œ œ–Œƒ” “≈" --- */
-
-/* ¡ÎÓÍ Ï‡ÌËÙÂÒÚ‡ */
+/* –ë–ª–æ–∫ –º–∞–Ω–∏—Ñ–µ—Å—Ç–∞ */
 .manifesto-section {
   background-color: var(--color-primary);
   color: var(--color-white);
@@ -183,7 +211,7 @@ a { text-decoration: none; color: inherit; transition: 0.2s; }
   margin-right: auto;
 }
 
-/* —ÂÚÍ‡ 4-ı ‡Á‰ÂÎÓ‚ ÒËÒÚÂÏ˚ */
+/* –°–µ—Ç–∫–∞ 4-—Ö —Ä–∞–∑–¥–µ–ª–æ–≤ —Å–∏—Å—Ç–µ–º—ã */
 .system-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -196,7 +224,6 @@ a { text-decoration: none; color: inherit; transition: 0.2s; }
   border-radius: 12px;
   border: 1px solid rgba(26, 42, 64, 0.12);
   box-shadow: 0 8px 24px rgba(26, 42, 64, 0.06);
-  /* ”·‡ÎË ÊÂÒÚÍËÈ border-top: 4px solid var(--color-primary); */
   transition: transform 0.3s ease, box-shadow 0.3s ease;
   display: flex;
   flex-direction: column;
@@ -232,7 +259,7 @@ a { text-decoration: none; color: inherit; transition: 0.2s; }
   font-size: 1rem;
 }
 
-/* ¡ÎÓÍ »»-ÙÛÌÍˆËÈ */
+/* –ë–ª–æ–∫ –ò–ò-—Ñ—É–Ω–∫—Ü–∏–π */
 .ai-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -257,7 +284,7 @@ a { text-decoration: none; color: inherit; transition: 0.2s; }
   font-size: 0.95rem;
 }
 
-/* ¡ÎÓÍ "œËÁ˚‚ Í ‰ÂÈÒÚ‚Ë˛" (CTA) */
+/* –ë–ª–æ–∫ "–ü—Ä–∏–∑—ã–≤ –∫ –¥–µ–π—Å—Ç–≤–∏—é" (CTA) */
 .cta-section {
   background-color: var(--color-bg);
   text-align: center;
@@ -272,22 +299,135 @@ a { text-decoration: none; color: inherit; transition: 0.2s; }
   margin: 0 0.5rem;
 }
 
-/* ¿‰‡ÔÚË‚ */
+/* ================= –ê–î–ê–ü–¢–ò–í ================= */
+
+/* –ü–ª–∞–Ω—à–µ—Ç—ã –∏ –Ω–µ–±–æ–ª—å—à–∏–µ –Ω–æ—É—Ç–±—É–∫–∏ */
 @media (max-width: 900px) {
-  .header-inner { flex-direction: column; align-items: flex-start; }
-  .nav-links { display: none; }
+  .container {
+    padding: 0 1.5rem;
+  }
+
+  .header {
+    padding: 1rem 0;
+  }
+  .header-inner {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 0.75rem;
+  }
+  /* –ú–µ–Ω—é –Ω–µ —Å–∫—Ä—ã–≤–∞–µ–º, –∞ –ø–µ—Ä–µ–Ω–æ—Å–∏–º –∏ —Ü–µ–Ω—Ç—Ä–∏—Ä—É–µ–º */
+  .nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem 1.25rem;
+    width: 100%;
+  }
+  .nav-links a {
+    font-size: 0.95rem;
+  }
+
   .hero {
     grid-template-columns: 1fr !important;
     text-align: center;
     padding: var(--spacing-md) 0;
     min-height: auto;
+    gap: 2rem;
   }
   .hero-actions { justify-content: center; }
-  .hero-image { justify-content: center; margin-top: 2rem; }
+  .hero-image { justify-content: center; margin-top: 1rem; }
   .hero-content h1 { font-size: 2.5rem; }
 
-  /* ¿‰‡ÔÚË‚ ‰Îˇ ÒÂÚÓÍ */
+  .section {
+    padding: 4rem 0;
+  }
+
+  /* –ê–¥–∞–ø—Ç–∏–≤ –¥–ª—è —Å–µ—Ç–æ–∫ */
   .system-grid { grid-template-columns: 1fr; }
   .ai-grid { grid-template-columns: 1fr; }
   .manifesto-text { font-size: 1.6rem; }
+}
+
+/* –ú–æ–±–∏–ª—å–Ω—ã–µ */
+@media (max-width: 600px) {
+  .container {
+    padding: 0 1rem;
+  }
+
+  /* –£–º–µ–Ω—å—à–∞–µ–º –≤–µ—Ä—Ç–∏–∫–∞–ª—å–Ω—ã–µ –æ—Ç—Å—Ç—É–ø—ã —Å–µ–∫—Ü–∏–π */
+  .section {
+    padding: 3rem 0;
+  }
+  .manifesto-section,
+  .cta-section {
+    padding: 3rem 0;
+  }
+
+  /* –¢–∏–ø–æ–≥—Ä–∞—Ñ–∏–∫–∞ */
+  .hero-content h1 {
+    font-size: 2rem;
+    line-height: 1.2;
+  }
+  .hero-content p {
+    font-size: 1rem;
+    margin-bottom: 1.75rem;
+  }
+  .section-title {
+    font-size: 1.8rem;
+  }
+  .section-subtitle {
+    font-size: 1rem;
+    margin-bottom: 2rem;
+  }
+  .manifesto-text {
+    font-size: 1.35rem;
+    line-height: 1.35;
+  }
+  .manifesto-subtext {
+    font-size: 1rem;
+    margin-top: 1.25rem;
+  }
+  .cta-section h2 {
+    font-size: 1.8rem;
+  }
+
+  /* –ö–Ω–æ–ø–∫–∏: —É–¥–æ–±–Ω–æ –Ω–∞–∂–∏–º–∞—Ç—å */
+  .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .hero-actions .btn,
+  .cta-section .btn {
+    width: 100%;
+    margin: 0;
+  }
+  .cta-section .btn + .btn {
+    margin-top: 0.75rem;
+  }
+  .btn {
+    padding: 0.8rem 1.5rem;
+    font-size: 0.95rem;
+  }
+
+  /* –ö–∞—Ä—Ç–æ—á–∫–∏ –∏ —Å–µ—Ç–∫–∏ */
+  .cards-grid {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+  .card,
+  .system-item,
+  .ai-card {
+    padding: 1.25rem;
+  }
+  .system-image-placeholder {
+    height: 200px;
+  }
+  .system-item h3,
+  .card h3 {
+    font-size: 1.25rem;
+  }
+  .ai-card h4 {
+    font-size: 1.25rem;
+  }
 }
