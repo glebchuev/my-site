@@ -149,8 +149,48 @@
         .tree-box {
             height: 600px;
         }
-        .video-box video {
+
+        /* Видео-блок с кнопкой Play */
+        .video-box {
+            position: relative;
+            height: 400px;
             min-height: 400px;
+            background-color: #000;
+            overflow: hidden;
+            border-radius: 16px;
+            box-shadow: 0 15px 35px rgba(179, 92, 55, 0.15);
+        }
+        .video-box video {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .video-play-btn {
+            position: absolute;
+            inset: 0;
+            margin: auto;
+            width: 68px;
+            height: 68px;
+            border-radius: 50%;
+            background: rgba(179, 92, 55, 0.92);
+            border: none;
+            color: #fff;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 2;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+            transition: transform 0.2s ease;
+        }
+        .video-play-btn.visible {
+            display: flex;
+        }
+        .video-play-btn:hover {
+            transform: scale(1.06);
         }
 
         /* CTA заголовок */
@@ -230,8 +270,9 @@
             .tree-box {
                 height: 380px !important;
             }
-            .video-box video {
-                min-height: 260px !important;
+            .video-box {
+                height: 260px;
+                min-height: 260px;
             }
             .timeline-mockup {
                 padding: 1rem !important;
@@ -290,6 +331,10 @@
             }
             .tree-box {
                 height: 280px !important;
+            }
+            .video-box {
+                height: 220px;
+                min-height: 220px;
             }
             .cta-heading {
                 font-size: 1.6rem;
@@ -395,9 +440,9 @@
                                 <div style="font-family: var(--font-heading); font-size: 1.8rem; font-weight: bold; color: var(--color-primary);">2000 год</div>
                             </div>
                             
-                            <!-- --- МАРТ 2000 --- -->
+                            <!-- --- МАРТ --- -->
                             <div class="timeline-month">
-                                <div style="font-weight: 600; color: var(--color-accent); margin-bottom: 1rem; font-size: 1.1rem; margin-top: -5px;">Март 2000</div>
+                                <div style="font-weight: 600; color: var(--color-accent); margin-bottom: 1rem; font-size: 1.1rem; margin-top: -5px;">Март</div>
                                 
                                 <!-- История 1 -->
                                 <div class="timeline-card">
@@ -522,18 +567,26 @@
             <div class="feature-row">
                 <div class="feature-image">
                     <!-- Контейнер для видео -->
-                    <div class="visual-box video-box" style="box-shadow: 0 15px 35px rgba(179, 92, 55, 0.15); overflow: hidden; border-radius: 16px; background-color: #000;">
+                    <div class="video-box">
                         
-                        <video width="100%" 
+                        <video id="aiVideo"
+                               width="100%" 
                                height="100%" 
                                autoplay 
                                loop 
                                muted 
                                playsinline 
-                               style="object-fit: cover; display: block; width: 100%;">
+                               webkit-playsinline
+                               preload="metadata">
                             <source src="assets/ai-video.mp4" type="video/mp4">
                             Ваш браузер не поддерживает видео.
                         </video>
+
+                        <button type="button" class="video-play-btn" id="aiPlayBtn" aria-label="Включить видео">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+                                <polygon points="8,5 19,12 8,19"></polygon>
+                            </svg>
+                        </button>
 
                     </div>
                 </div>
@@ -598,6 +651,45 @@
             © 2026 Живая Летопись / Living Chronicle. Все права защищены.
         </div>
     </footer>
+
+    <script>
+        // Запуск видео на мобильных: если автоплей заблокирован — показываем кнопку Play
+        (function() {
+            const video = document.getElementById('aiVideo');
+            const playBtn = document.getElementById('aiPlayBtn');
+            if (!video || !playBtn) return;
+
+            function showBtn() {
+                playBtn.classList.add('visible');
+            }
+            function hideBtn() {
+                playBtn.classList.remove('visible');
+            }
+
+            video.addEventListener('play', hideBtn);
+            video.addEventListener('pause', showBtn);
+
+            // Пытаемся запустить автоплей
+            video.muted = true;
+            const playPromise = video.play();
+            if (playPromise && typeof playPromise.catch === 'function') {
+                playPromise.catch(function() {
+                    showBtn();
+                });
+            }
+
+            // Запуск по клику на кнопку
+            playBtn.addEventListener('click', function() {
+                video.muted = true;
+                const p = video.play();
+                if (p && typeof p.then === 'function') {
+                    p.then(hideBtn).catch(showBtn);
+                } else {
+                    hideBtn();
+                }
+            });
+        })();
+    </script>
 
 </body>
 </html>
